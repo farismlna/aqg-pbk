@@ -4,6 +4,7 @@ import { getItems } from '../api'
 import { ModuleReader, UploadForm } from '../components/dosen/ModuleWorkspace'
 import ResourceNotice from '../components/dosen/ResourceNotice'
 import { GenerateForm } from '../components/dosen/Generation'
+import ItemBank from '../components/dosen/ItemBank'
 import './dasbor.css'
 
 const loadBank = (signal) => getItems(undefined, signal)
@@ -11,6 +12,11 @@ const loadBank = (signal) => getItems(undefined, signal)
 export default function DasborDosen({ modul, health }) {
   const bank = useResource(loadBank)
   const [tab, setTab] = useState('bank')
+  const [source, setSource] = useState(null)
+  function showSource(item) {
+    setTab('module')
+    setSource({ id: item.source_chunk_id, page: item.source_page })
+  }
   const info = modul.data
   return (
     <div className="teacher" data-panel={tab}>
@@ -29,13 +35,8 @@ export default function DasborDosen({ modul, health }) {
         <button aria-pressed={tab === 'bank'} onClick={() => setTab('bank')}>Butir soal</button>
       </div>
       <div className="review-grid">
-        <div className="module-column"><ModuleReader modul={modul} /></div>
-        <section className="bank-column" aria-labelledby="bank-heading">
-          <h2 id="bank-heading" tabIndex="-1">Bank Soal &amp; Kurasi{bank.data && ` (${bank.data.length} butir)`}</h2>
-          <ResourceNotice resource={bank} />
-          {bank.data?.length === 0 && <p className="surface empty">Belum ada butir soal. Buat soal dari modul aktif.</p>}
-          {bank.data?.map(({ item }) => <article className="surface" key={item.item_id}>{item.stem}</article>)}
-        </section>
+        <div className="module-column"><ModuleReader modul={modul} source={source} /></div>
+        <ItemBank bank={bank} onSource={showSource} />
       </div>
     </div>
   )

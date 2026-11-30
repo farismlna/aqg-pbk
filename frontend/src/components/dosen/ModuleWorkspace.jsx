@@ -77,16 +77,26 @@ function PdfPreview({ info }) {
   )
 }
 
-export function ModuleReader({ modul }) {
+export function ModuleReader({ modul, source }) {
   const info = modul.data
+  const match = info?.potongan.find(chunk => chunk.chunk_id === source?.id)
+  useEffect(() => {
+    if (!source || !info) return
+    const target = document.getElementById(match ? 'chunk-' + match.chunk_id : 'source-missing')
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'nearest' })
+  }, [source, info, match])
   return (
     <section className="surface stack" aria-label="Modul dan potongan sumber">
       <h2>Modul Aktif &amp; Potongan Sumber{info && ` (${info.chunks})`}</h2>
       <ResourceNotice resource={modul} />
       {info && <>
         <PdfPreview info={info} />
+        {source && !match && <p id="source-missing" className="result" role="status" tabIndex="-1">
+          Potongan sumber tidak tersedia di modul aktif. {source.id} · Halaman {source.page}
+        </p>}
         <p className="muted">Daftar potongan terindeks</p>
-        {info.potongan.map(chunk => <article className="chunk stack" key={chunk.chunk_id} id={'chunk-' + chunk.chunk_id} tabIndex="-1">
+        {info.potongan.map(chunk => <article className="chunk stack" data-selected={chunk === match} key={chunk.chunk_id} id={'chunk-' + chunk.chunk_id} tabIndex="-1">
           <span className="mono">{chunk.chunk_id} · Halaman {chunk.page}</span>
           <strong>{chunk.heading}</strong><p>{chunk.text}</p>
         </article>)}

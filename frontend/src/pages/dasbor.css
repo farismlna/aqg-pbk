@@ -78,3 +78,25 @@
 .teacher ul { margin: 0; padding-left: 20px; }
 @media (max-width: 1150px) { .generate-fields { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 440px) { .generate-fields { grid-template-columns: 1fr; } }
+.filter-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.teacher .filter-list button { font-weight: 500; padding-inline: 12px; }
+.teacher .filter-list button[aria-pressed='true'] { background: var(--status-approved-bg); color: var(--status-approved-text); }
+.status-badge, .teacher .source-pill { display: inline-flex; align-items: center; gap: 6px; }
+.status-badge { border-radius: 999px; padding: 4px 9px; background: var(--status-draft-bg); color: white; }
+.status-badge.approved { background: var(--status-approved-bg); }
+.status-badge.published, .verdict.pass { background: var(--status-success-bg); color: #143824; }
+.status-badge.rejected, .verdict.fail { background: var(--status-error-bg); color: #511825; }
+.teacher .source-pill { font: 12px var(--mono-font); padding-inline: 10px; color: var(--link-text); }
+.teacher .chunk[data-selected='true'] { border-color: var(--action-primary); box-shadow: inset 3px 0 var(--action-primary); }
+.teacher .code-block, .validator-report { background: var(--code-surface); border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; }
+.code-caption { display: flex; justify-content: space-between; padding: 7px 12px; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+.code-block pre { margin: 0; padding: 14px; overflow-x: auto; color: var(--code-text); font: 13px/1.6 var(--mono-font); }
+.line-no { display: inline-block; width: 3ch; color: var(--text-secondary); user-select: none; }
+.answer-box { padding: 10px 12px; border-radius: 6px; background: var(--surface-raised); border-left: 2px solid var(--action-primary); }
+.item-card { overflow-wrap: anywhere; }
+.teacher small { display: block; color: var(--text-secondary); margin-bottom: 4px; }
+.validator-report { padding: 14px; }
+.validator-report ul { list-style: none; padding: 0; margin-top: 8px; }
+.validator-report li { display: grid; gap: 9px; grid-template-columns: auto minmax(6ch,9ch) 1fr; align-items: baseline; padding-block: 4px; }
+.verdict { border-radius: 4px; padding: 2px 5px; font: 11px/1.5 var(--mono-font); text-transform: uppercase; }
+@media (max-width: 440px) { .validator-report li { grid-template-columns: auto 1fr; } .validator-report li > :last-child { grid-column: 1/-1; } }
