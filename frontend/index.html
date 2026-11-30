@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AQG-DDP</title>
+    <link rel="icon" href="/src/assets/brand-dark.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem('aqg-tema') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch { /* Tema awal tetap tersedia saat penyimpanan dibatasi. */ }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

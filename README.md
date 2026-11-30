@@ -40,8 +40,20 @@ Detail lengkap ada di [`backend/README.md`](backend/README.md).
 
 ```powershell
 cd frontend
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev                   # http://localhost:5173/
 ```
 
-Detail migrasi ada di brief frontend (di luar repo ini). Sampai frontend React lolos daftar periksa browser, presentasi tetap memakai frontend vanila di `backend/app/static`.
+Jalankan FastAPI di port 8000 pada terminal terpisah. Vite meneruskan permintaan `/api` ke FastAPI. Proyek mengunci pnpm 10.32.1 dan memakai Node 20.19+ pada lini 20 atau Node 22.12+.
+
+### Serah terima M1
+
+Buka `http://localhost:5173/#/dosen` atau `http://localhost:5173/#/siswa`. Pada modul demo, kedua halaman menampilkan `modul_demo.pdf`, 2 halaman dan 5 potongan. Status serta versi API mengikuti server. Tombol **Mode terang** menyimpan tema di `localStorage` dengan kunci `aqg-tema`. Lakukan build produksi dengan `pnpm build` dari `frontend/`.
+
+- **Ernando / M2** melanjutkan [DasborDosen.jsx](frontend/src/pages/DasborDosen.jsx). **Candra / M3** melanjutkan [StudentView.jsx](frontend/src/pages/StudentView.jsx). Shell menyimpan tema dan navigasi di [App.jsx](frontend/src/App.jsx). Hook bersama menyediakan `{ data, pending, error, retry }` untuk status server dan modul. [useWorkspace.js](frontend/src/hooks/useWorkspace.js)
+- **Candra** dapat memanggil `createQuizSession()`, `getQuiz(signal?)`, `answerQuiz({ session_id, item_id, chosen })` dan `getQuizSummary(sessionId, signal?)` dari hook kuis. Simpan UUID di `sessionStorage['aqg-sesi']` saat mengimplementasikan M3.
+- **Faris** dapat meninjau [16 operasi di api.js](frontend/src/api.js). Operasi modul memakai `getHealth`, `getModule`, `getModuleFile` (Blob PDF) dan `uploadModule(file)`. Operasi kurasi memakai `generateItems`, `getItems`, `getItem`, `updateItem`, `approveItem`, `rejectItem`, `publishItem` dan `regenerateItem`. `ApiError.status` memuat kode HTTP atau 0 untuk kegagalan koneksi. `ApiError.detail` mempertahankan string, daftar galat skema, atau objek laporan validator.
+
+**Verifikasi M1.** Instalasi bersih dengan lockfile dan build produksi lulus. Pengujian Chrome dan Edge mencakup kedua peran, navigasi kembali/maju, tema setelah reload, kegagalan per panel dan tombol coba lagi pada ukuran 1440, 1024, 390 dan 360 px. Seluruh 16 operasi client diuji melalui proxy dengan FastAPI dan SQLite sementara. Tes backend menghasilkan 100 lulus.
+
+**Catatan PDF untuk M2.** Dalam uji lokal, fungsi pengambil PDF membaca 5.371 byte dari modul demo lewat Chromium headless dan Node. Chrome dan Edge terpasang pada mesin uji menerima HTTP 204 untuk PDF yang sama. Saat membuat pratinjau, tangani respons kosong dan uji aksi buka/unduh pada peramban presentasi.
