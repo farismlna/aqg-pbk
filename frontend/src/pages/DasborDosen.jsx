@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useResource } from '../hooks/useWorkspace'
 import { getItems } from '../api'
-import { ModulePanel } from '../components/WorkspacePanels'
+import { ModuleReader, UploadForm } from '../components/dosen/ModuleWorkspace'
 import ResourceNotice from '../components/dosen/ResourceNotice'
 import './dasbor.css'
 
@@ -19,12 +19,13 @@ export default function DasborDosen({ modul, health }) {
         <span className="pdf-limit">Batas PDF: teks ≤ 10 hal, ≤ 5 MB</span>
       </div>
       {health.error && <ResourceNotice resource={health} />}
+      <div className="teacher-forms"><UploadForm onUploaded={modul.retry} /></div>
       <div className="panel-selector" aria-label="Panel dasbor" role="group">
         <button aria-pressed={tab === 'module'} onClick={() => setTab('module')}>Modul</button>
         <button aria-pressed={tab === 'bank'} onClick={() => setTab('bank')}>Butir soal</button>
       </div>
       <div className="review-grid">
-        <div className="module-column"><ModulePanel modul={modul} /></div>
+        <div className="module-column"><ModuleReader modul={modul} /></div>
         <section className="bank-column" aria-labelledby="bank-heading">
           <h2 id="bank-heading" tabIndex="-1">Bank Soal &amp; Kurasi{bank.data && ` (${bank.data.length} butir)`}</h2>
           <ResourceNotice resource={bank} />

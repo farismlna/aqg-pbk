@@ -58,3 +58,16 @@
   .teacher[data-panel='bank'] .module-column, .teacher[data-panel='module'] .bank-column { display: none; }
   .teacher .surface { padding: 16px; }
 }
+.teacher .file-picker, .file-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.teacher .file-picker {
+  position: relative; flex: 1; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-control);
+  border-radius: 8px; background: var(--surface-raised); cursor: pointer; overflow-wrap: anywhere;
+}
+.file-picker:focus-within { outline: 3px solid var(--focus-ring); }
+.teacher .file-picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.teacher .chunk, .teacher .pdf-preview { background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 14px; }
+.teacher .chunk { gap: 7px; overflow-wrap: anywhere; scroll-margin-block: 20px; }
+.teacher .chunk p { white-space: pre-wrap; color: var(--text-secondary); }
+.pdf-preview iframe { width: 100%; height: 238px; background: white; border: 0; border-radius: 6px; }
+.teacher .card-top { justify-content: space-between; }
+.teacher .file-title { overflow-wrap: anywhere; }
