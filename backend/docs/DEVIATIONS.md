@@ -152,3 +152,31 @@ yang berbeda dan sudah digantikan oleh repo ini.
 22. **Riwayat commit M1.** Sesuai arahan pelaksanaan Ernando, branch
     `feat/frontend-react` mencatat scaffold, navigasi dan tema, klien API,
     halaman kerangka, serta serah terima dalam commit terpisah.
+
+## Migrasi frontend M3 (Student View)
+
+23. **Tanpa penyorotan sintaksis.** Proposal (REQ-STU-02) menyebut
+    penyorotan sintaksis dasar, sedangkan brief migrasi bagian 7
+    melarangnya. Student View mengikuti brief: kode tampil sebagai teks
+    polos dengan nomor baris, font monospace, dan gulir horizontal lokal.
+24. **Isian rumpang di bawah kode.** Proposal (REQ-STU-03) menaruh kolom
+    isian di dalam baris kode. Desain Figma (S04) menaruhnya di bawah kode
+    dengan penanda baris rumpang, dan itu yang dipakai. Setelah jawaban
+    benar, penanda `____` di kode diganti dengan jawaban siswa.
+25. **Warna panel umpan balik.** Proposal (REQ-STU-05) menyebut latar
+    kuning `#D97706`. Student View memakai token Figma: garis tepi kuning
+    (`status/warning`) untuk "Belum tepat" dan hijau (`status/success`)
+    untuk "Benar", selalu disertai ikon dan teks, dengan kontras teks
+    minimal 4,5:1 pada mode gelap dan terang.
+26. **Ringkasan capaian.** Proposal (REQ-STU-08) meminta ringkasan per
+    topik dan jenis galat. Rekap M3 hanya memakai data
+    `GET /api/quiz/summary` (jumlah percobaan, jumlah benar, riwayat
+    berurutan), karena jenis miskonsepsi tidak dikirim ke siswa. Kartu
+    ketiga diberi label "Soal dijawab" (jumlah soal unik yang dicoba),
+    bukan "Soal unik terbit" seperti di Figma, supaya angkanya tidak
+    disalahartikan sebagai jumlah soal terbit.
+27. **Sesi dan posisi soal.** Hanya UUID sesi yang disimpan, di
+    `sessionStorage['aqg-sesi']`. UUID lama diganti hanya bila server
+    menolaknya dengan 422; jawaban yang sedang dikirim lalu diulang sekali
+    dengan sesi baru. Posisi soal tidak disimpan, jadi pindah ke peran
+    Dosen lalu kembali memulai lagi dari Soal 1 dengan sesi yang sama.
