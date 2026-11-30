@@ -46,6 +46,10 @@ pnpm dev                   # http://localhost:5173/
 
 Jalankan FastAPI di port 8000 pada terminal terpisah. Vite meneruskan permintaan `/api` ke FastAPI. Proyek mengunci pnpm 10.32.1 dan memakai Node 20.19+ pada lini 20 atau Node 22.12+.
 
+### Dasbor Kurasi Dosen (M2)
+
+Di `#/dosen`, dosen dapat mengganti modul, membuat kandidat dalam mode replay, memeriksa sumber dan miskonsepsi, mengedit butir, lalu menerbitkan soal ke kuis mahasiswa. Langkah demo dari bank kosong, hasil uji Chrome/Edge, tangkapan layar dan temuan PDF tersedia di [laporan M2](docs/m2/README.md).
+
 ### Serah terima M1
 
 Buka `http://localhost:5173/#/dosen` atau `http://localhost:5173/#/siswa`. Pada modul demo, kedua halaman menampilkan `modul_demo.pdf`, 2 halaman dan 5 potongan. Status serta versi API mengikuti server. Tombol **Mode terang** menyimpan tema di `localStorage` dengan kunci `aqg-tema`. Lakukan build produksi dengan `pnpm build` dari `frontend/`.

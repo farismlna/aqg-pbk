@@ -3,7 +3,7 @@ import { getHealth, getModule } from '../api'
 
 const loading = { data: null, error: '', pending: true }
 
-function useResource(load) {
+export function useResource(load) {
   const [state, setState] = useState(loading)
   const [attempt, setAttempt] = useState(0)
 
@@ -14,7 +14,7 @@ function useResource(load) {
         if (!controller.signal.aborted) setState({ data, error: '', pending: false })
       },
       (error) => {
-        if (!controller.signal.aborted) setState({ data: null, error: error.message, pending: false })
+        if (!controller.signal.aborted) setState({ data: null, error: error.message, status: error.status, pending: false })
       },
     )
     return () => controller.abort()
