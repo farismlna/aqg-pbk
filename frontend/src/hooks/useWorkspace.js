@@ -14,7 +14,7 @@ export function useResource(load) {
         if (!controller.signal.aborted) setState({ data, error: '', pending: false })
       },
       (error) => {
-        if (!controller.signal.aborted) setState({ data: null, error: error.message, pending: false })
+        if (!controller.signal.aborted) setState({ data: null, error: error.message, status: error.status, pending: false })
       },
     )
     return () => controller.abort()

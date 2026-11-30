@@ -116,3 +116,6 @@
 .teacher .code-input { font: 13px/1.6 var(--mono-font); }
 .teacher .error-box { padding: 14px; white-space: pre-line; border: 1px solid var(--border-control); border-left: 4px solid var(--action-danger); }
 @media (max-width: 600px) { .teacher-dialog.drawer { width: 100%; max-width: 100%; border-radius: 0; padding: 16px; } }
+.teacher .item-actions { border: 0; padding: 0; margin: 0; min-width: 0; }
+.teacher button.quiet { border-color: transparent; color: var(--link-text); background: transparent; }
+.teacher fieldset:disabled button { opacity: .6; cursor: wait; }

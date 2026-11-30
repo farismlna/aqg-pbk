@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useCuration, ActionDialog } from './Curation'
 import ResourceNotice from './ResourceNotice'
 import EditItem from './EditItem'
 import { Icon, StatusBadge, statusNames, ValidatorReport } from './Status'
@@ -37,6 +38,12 @@ function ItemCard({ stored, onSource, children }) {
 export default function ItemBank({ bank, onSource, theme, onToggleTheme }) {
   const [editing, setEditing] = useState(null)
   const [message, setMessage] = useState('')
+  const [dialog, setDialog] = useState(null)
+  const actions = useCuration(bank.retry, setMessage)
+  function ask(action, stored) {
+    actions.clearResult()
+    setDialog({ action, stored })
+  }
   function saved(stored) {
     setEditing(null)
     setMessage(stored.item.item_id + ' tersimpan sebagai Draft.')
@@ -58,9 +65,18 @@ export default function ItemBank({ bank, onSource, theme, onToggleTheme }) {
     {bank.data && !visible.length && <p className="surface empty">{items.length ? 'Tidak ada butir dengan status ini.' : 'Belum ada butir soal. Buat soal dari modul aktif.'}</p>}
     {message && <p role="status" className="result">{message}</p>}
     {visible.map(stored => <ItemCard key={stored.item.item_id} stored={stored} onSource={onSource}>
-      {stored.status !== 'rejected' && <div className="controls"><button onClick={() => setEditing(stored.item.item_id)}>Edit</button></div>}
+      <fieldset className="item-actions controls" disabled={actions.pending.has(stored.item.item_id)}>
+        {stored.status === 'draft' && <button className="primary" onClick={() => actions.submit('approve', stored)}>Setujui</button>}
+        {stored.status === 'approved' && <button className="primary" onClick={() => ask('publish', stored)}>Terbitkan</button>}
+        {stored.status !== 'rejected' && <button onClick={() => setEditing(stored.item.item_id)}>Edit</button>}
+        <button onClick={() => ask('regenerate', stored)}>Buat ulang</button>
+        {['draft', 'approved'].includes(stored.status) && <button className="quiet" onClick={() => ask('reject', stored)}>Tolak</button>}
+      </fieldset>
     </ItemCard>)}
-    {editing && <EditItem id={editing} onClose={() => setEditing(null)} onSave={saved}
+    {actions.result}
+    {dialog && <ActionDialog dialog={dialog} pending={actions.pending.has(dialog.stored.item.item_id)}
+      onClose={() => setDialog(null)} onSubmit={body => actions.submit(dialog.action, dialog.stored, body, () => setDialog(null))} />}
+    {editing && <EditItem id={editing} onClose={() => setEditing(null)} onStale={bank.retry} onSave={saved}
       theme={theme} onToggleTheme={onToggleTheme} />}
   </section>
 }

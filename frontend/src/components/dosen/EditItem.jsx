@@ -56,20 +56,24 @@ function EditForm({ stored, task, onClose, onSave }) {
   </form>
 }
 
-export default function EditItem({ id, onClose, onSave, theme, onToggleTheme }) {
+export default function EditItem({ id, onClose, onStale, onSave, theme, onToggleTheme }) {
   const load = useCallback(signal => getItem(id, signal), [id])
   const resource = useResource(load)
   const task = useTask()
   const [confirmed, setConfirmed] = useState(false)
   const stored = resource.data
   const warn = stored?.status === 'published' && !confirmed
-  return <Modal title={'Edit butir ' + id} drawer={!warn} pending={task.pending} onClose={onClose} theme={theme} onToggleTheme={onToggleTheme}>
+  function close() {
+    if ([404, 409].includes(resource.status) || [404, 409].includes(task.error?.status) || stored?.status === 'rejected') onStale()
+    onClose()
+  }
+  return <Modal title={'Edit butir ' + id} drawer={!warn} pending={task.pending} onClose={close} theme={theme} onToggleTheme={onToggleTheme}>
     <ResourceNotice resource={resource} />
     {warn && <p><Icon name="warning" /> Menyimpan perubahan akan menarik butir dari kuis mahasiswa sampai disetujui dan diterbitkan lagi.</p>}
     {stored?.status === 'rejected' && <p>Butir ini sudah ditolak.</p>}
     {stored && !warn && stored.status !== 'rejected'
-      ? <EditForm stored={stored} task={task} onClose={onClose} onSave={onSave} />
-      : <div className="dialog-footer"><button onClick={onClose}>Batal</button>
+      ? <EditForm stored={stored} task={task} onClose={close} onSave={onSave} />
+      : <div className="dialog-footer"><button onClick={close}>Batal</button>
         {warn && <button className="primary" onClick={() => setConfirmed(true)}>Lanjut edit</button>}</div>}
   </Modal>
 }
