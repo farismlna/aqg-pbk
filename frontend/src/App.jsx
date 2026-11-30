@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 import AppHeader from './components/AppHeader'
+import { useHealth, useModul } from './hooks/useWorkspace'
+import DasborDosen from './pages/DasborDosen'
+import StudentView from './pages/StudentView'
 
 function currentRole() {
   return window.location.hash === '#/siswa' ? 'siswa' : 'dosen'
@@ -8,7 +11,10 @@ function currentRole() {
 export default function App() {
   const [role, setRole] = useState(currentRole)
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme)
-  const title = role === 'dosen' ? 'Dasbor Dosen' : 'Kuis Mahasiswa'
+  const health = useHealth()
+  const modul = useModul()
+  const title = role === 'dosen' ? 'Dasbor Kurasi Dosen' : 'Kuis Mahasiswa'
+  const Page = role === 'dosen' ? DasborDosen : StudentView
 
   useEffect(() => {
     function syncRoute() {
@@ -38,8 +44,11 @@ export default function App() {
 
   return (
     <>
-      <AppHeader role={role} theme={theme} onToggleTheme={toggleTheme} />
-      <main><h1>{title}</h1></main>
+      <AppHeader role={role} theme={theme} onToggleTheme={toggleTheme} health={health.data} />
+      <main>
+        <h1>{title}</h1>
+        <Page health={health} modul={modul} />
+      </main>
     </>
   )
 }

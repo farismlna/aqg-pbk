@@ -22,7 +22,7 @@ export default function AppHeader({ role, theme, onToggleTheme, health }) {
             <img alt="" src={theme === 'dark' ? brandDark : brandLight} />
             AQG-DDP
           </span>
-          {health && <span className="mode-badge">Mode {health.mode} · v{health.version}</span>}
+          {health && <span className="mode-badge">Mode {health.mode} · v{health.version.split('-')[0]}</span>}
         </div>
         <RoleNav role={role} />
         <div className="header-tools">
