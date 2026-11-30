@@ -57,6 +57,7 @@ function PdfPreview({ info }) {
   const pdf = useResource(loadPdf)
   const [url, setUrl] = useState('')
   const [viewerFailed, setViewerFailed] = useState(false)
+  const canEmbed = navigator.pdfViewerEnabled !== false
   useEffect(() => {
     if (!pdf.data) { setUrl(''); return }
     const next = URL.createObjectURL(pdf.data)
@@ -69,14 +70,15 @@ function PdfPreview({ info }) {
       <div className="card-top"><span className="file-title mono"><PdfIcon />{info.filename} · {info.pages} hal.</span>
         <a href="/api/modules/file" target="_blank" rel="noreferrer">Buka/Unduh PDF</a></div>
       {pdf.pending && <p role="status">Memuat PDF…</p>}
-      {(pdf.error || viewerFailed) && <div className="notice-box">
+      {(pdf.error || viewerFailed || (url && !canEmbed)) && <div className="notice-box">
         <p role="status">Pratinjau PDF tidak tersedia. Buka berkas langsung atau baca potongan di bawah.</p>
-        <button onClick={pdf.retry}>Coba lagi</button>
+        {url && pdf.data && <a href={url} download={info.filename}>Unduh salinan PDF</a>}
+        {(pdf.error || viewerFailed) && <button onClick={pdf.retry}>Coba lagi</button>}
         {info.potongan[0] && <div className="paper-excerpt">
           <small>Cuplikan teks modul · Halaman {info.potongan[0].page}</small>
           <strong>{info.potongan[0].heading}</strong><p>{info.potongan[0].text.slice(0, 320)}{info.potongan[0].text.length > 320 && '…'}</p>
         </div>}</div>}
-      {url && pdf.data && !viewerFailed && <iframe title={'Pratinjau ' + info.filename} src={url} onError={() => setViewerFailed(true)} />}
+      {url && pdf.data && canEmbed && !viewerFailed && <iframe title={'Pratinjau ' + info.filename} src={url} onError={() => setViewerFailed(true)} />}
     </div>
   )
 }
