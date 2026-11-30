@@ -1,0 +1,62 @@
+[
+  {
+    "browser": "chrome",
+    "fase": "unggahan",
+    "fastapi": {
+      "status": 204,
+      "mime": null,
+      "bytes": 0
+    },
+    "vite": {
+      "status": 204,
+      "mime": null,
+      "bytes": 0
+    },
+    "cuplikanTerlihat": true,
+    "statusTautanAsli": [
+      204
+    ],
+    "unduhanTautanAsli": []
+  },
+  {
+    "browser": "msedge",
+    "fase": "unggahan",
+    "fastapi": {
+      "status": 204,
+      "mime": null,
+      "bytes": 0
+    },
+    "vite": {
+      "status": 204,
+      "mime": null,
+      "bytes": 0
+    },
+    "cuplikanTerlihat": true,
+    "statusTautanAsli": [
+      204
+    ],
+    "unduhanTautanAsli": []
+  },
+  {
+    "browser": "chromium",
+    "fase": "unggahan",
+    "fastapi": {
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 5371
+    },
+    "vite": {
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 5371
+    },
+    "cuplikanTerlihat": true,
+    "salinanBlobSamaDenganPDFAsli": true,
+    "statusTautanAsli": [
+      200
+    ],
+    "unduhanTautanAsli": [
+      5371
+    ]
+  }
+]
