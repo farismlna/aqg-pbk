@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="22" viewBox="0 0 40 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SwitchTrack">
+<path d="M11 0.5H29C34.799 0.5 39.5 5.20101 39.5 11C39.5 16.799 34.799 21.5 29 21.5H11C5.20101 21.5 0.5 16.799 0.5 11C0.5 5.38213 4.91194 0.794751 10.46 0.513672L11 0.5Z" fill="#4E3FC2"/>
+<path d="M11 0.5H29C34.799 0.5 39.5 5.20101 39.5 11C39.5 16.799 34.799 21.5 29 21.5H11C5.20101 21.5 0.5 16.799 0.5 11C0.5 5.38213 4.91194 0.794751 10.46 0.513672L11 0.5Z" stroke="#4E3FC2"/>
+<circle id="Thumb" cx="28" cy="11" r="8" fill="white"/>
+</g>
+</svg>
