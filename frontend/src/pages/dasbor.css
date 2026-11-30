@@ -71,3 +71,10 @@
 .pdf-preview iframe { width: 100%; height: 238px; background: white; border: 0; border-radius: 6px; }
 .teacher .card-top { justify-content: space-between; }
 .teacher .file-title { overflow-wrap: anywhere; }
+.generate-fields { display: grid; grid-template-columns: 1fr 1.3fr 1.15fr minmax(75px,.55fr) auto; align-items: end; gap: 12px; }
+.generate-fields label { font-size: 12px; color: var(--text-secondary); }
+.generate-fields input { min-height: 44px; font-size: 14px; }
+.result { padding: 14px; border-left: 3px solid var(--action-primary); background: var(--surface-raised); border-radius: 6px; }
+.teacher ul { margin: 0; padding-left: 20px; }
+@media (max-width: 1150px) { .generate-fields { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 440px) { .generate-fields { grid-template-columns: 1fr; } }
