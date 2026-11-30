@@ -47,7 +47,7 @@ export default function App() {
       <AppHeader role={role} theme={theme} onToggleTheme={toggleTheme} health={health.data} />
       <main>
         <h1>{title}</h1>
-        <Page health={health} modul={modul} />
+        <Page health={health} modul={modul} theme={theme} onToggleTheme={toggleTheme} />
       </main>
     </>
   )

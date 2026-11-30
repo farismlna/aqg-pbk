@@ -9,7 +9,7 @@ import './dasbor.css'
 
 const loadBank = (signal) => getItems(undefined, signal)
 
-export default function DasborDosen({ modul, health }) {
+export default function DasborDosen({ modul, health, theme, onToggleTheme }) {
   const bank = useResource(loadBank)
   const [tab, setTab] = useState('bank')
   const [source, setSource] = useState(null)
@@ -36,7 +36,7 @@ export default function DasborDosen({ modul, health }) {
       </div>
       <div className="review-grid">
         <div className="module-column"><ModuleReader modul={modul} source={source} /></div>
-        <ItemBank bank={bank} onSource={showSource} />
+        <ItemBank bank={bank} onSource={showSource} theme={theme} onToggleTheme={onToggleTheme} />
       </div>
     </div>
   )

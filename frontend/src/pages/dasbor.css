@@ -100,3 +100,19 @@
 .validator-report li { display: grid; gap: 9px; grid-template-columns: auto minmax(6ch,9ch) 1fr; align-items: baseline; padding-block: 4px; }
 .verdict { border-radius: 4px; padding: 2px 5px; font: 11px/1.5 var(--mono-font); text-transform: uppercase; }
 @media (max-width: 440px) { .validator-report li { grid-template-columns: auto 1fr; } .validator-report li > :last-child { grid-column: 1/-1; } }
+.teacher-dialog {
+  width: min(480px,calc(100% - 32px)); max-height: 90dvh; padding: 24px; overflow: auto;
+  color: var(--text-primary); background: var(--surface-panel); border: 1px solid var(--border-subtle);
+  border-radius: 12px; box-shadow: 0 14px 52px #0005;
+}
+.teacher-dialog::backdrop { background: rgb(8 10 20 / .62); }
+.teacher-dialog[open] { display: grid; gap: 20px; }
+.teacher-dialog.drawer { margin: 0 0 0 auto; width: min(560px,100%); height: 100dvh; max-height: 100dvh; border-radius: 12px 0 0 12px; align-content: start; }
+.dialog-heading, .dialog-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.dialog-footer { justify-content: flex-end; }
+.teacher-dialog fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.teacher-dialog fieldset.distractor { border-top: 1px solid var(--border-subtle); padding-top: 8px; }
+.distractor legend { font-weight: 600; }
+.teacher .code-input { font: 13px/1.6 var(--mono-font); }
+.teacher .error-box { padding: 14px; white-space: pre-line; border: 1px solid var(--border-control); border-left: 4px solid var(--action-danger); }
+@media (max-width: 600px) { .teacher-dialog.drawer { width: 100%; max-width: 100%; border-radius: 0; padding: 16px; } }

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ResourceNotice from './ResourceNotice'
+import EditItem from './EditItem'
 import { Icon, StatusBadge, statusNames, ValidatorReport } from './Status'
 
 function CodeBlock({ code }) {
@@ -33,7 +34,15 @@ function ItemCard({ stored, onSource, children }) {
   </article>
 }
 
-export default function ItemBank({ bank, onSource }) {
+export default function ItemBank({ bank, onSource, theme, onToggleTheme }) {
+  const [editing, setEditing] = useState(null)
+  const [message, setMessage] = useState('')
+  function saved(stored) {
+    setEditing(null)
+    setMessage(stored.item.item_id + ' tersimpan sebagai Draft.')
+    bank.retry()
+    requestAnimationFrame(() => document.getElementById('bank-heading')?.focus())
+  }
   const [filter, setFilter] = useState('')
   const items = bank.data || []
   const visible = items.filter(item => !filter || item.status === filter)
@@ -47,6 +56,11 @@ export default function ItemBank({ bank, onSource }) {
     </div>
     <ResourceNotice resource={bank} />
     {bank.data && !visible.length && <p className="surface empty">{items.length ? 'Tidak ada butir dengan status ini.' : 'Belum ada butir soal. Buat soal dari modul aktif.'}</p>}
-    {visible.map(stored => <ItemCard key={stored.item.item_id} stored={stored} onSource={onSource} />)}
+    {message && <p role="status" className="result">{message}</p>}
+    {visible.map(stored => <ItemCard key={stored.item.item_id} stored={stored} onSource={onSource}>
+      {stored.status !== 'rejected' && <div className="controls"><button onClick={() => setEditing(stored.item.item_id)}>Edit</button></div>}
+    </ItemCard>)}
+    {editing && <EditItem id={editing} onClose={() => setEditing(null)} onSave={saved}
+      theme={theme} onToggleTheme={onToggleTheme} />}
   </section>
 }
