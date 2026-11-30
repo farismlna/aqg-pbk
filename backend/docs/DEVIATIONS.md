@@ -144,3 +144,11 @@ yang berbeda dan sudah digantikan oleh repo ini.
     dari LLM live, dan memuat kalimat kejujuran tentang
     sandbox dan modul upload di memori yang wajib
     diucapkan saat demo.
+
+## Migrasi frontend M1
+
+21. **Cakupan klien API.** Tabel kontrak pada bagian 4 brief memuat 16 operasi.
+    M1 menyediakan seluruh 16 operasi tersebut, termasuk PDF modul dan rekap sesi.
+22. **Riwayat commit M1.** Sesuai arahan pelaksanaan Ernando, branch
+    `feat/frontend-react` mencatat scaffold, navigasi dan tema, klien API,
+    halaman kerangka, serta serah terima dalam commit terpisah.
