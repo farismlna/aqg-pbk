@@ -3,7 +3,7 @@ import { getHealth, getModule } from '../api'
 
 const loading = { data: null, error: '', pending: true }
 
-function useResource(load) {
+export function useResource(load) {
   const [state, setState] = useState(loading)
   const [attempt, setAttempt] = useState(0)
 

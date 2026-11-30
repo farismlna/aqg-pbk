@@ -1,0 +1,60 @@
+.teacher {
+  --on-action: #17172b;
+  display: grid;
+  gap: 24px;
+  font-size: 14px;
+}
+[data-theme='light'] .teacher { --on-action: white; }
+.teacher p { margin: 0; }
+.dashboard-meta, .controls, .bank-toolbar, .card-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dashboard-meta { justify-content: space-between; color: var(--text-secondary); }
+.pdf-limit, .mono { font: 12px/1.5 var(--mono-font); }
+.pdf-limit { padding: 6px 12px; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.review-grid, .teacher-forms { display: grid; gap: 24px; align-items: start; }
+.review-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.teacher-forms { grid-template-columns: minmax(255px, 3fr) minmax(0, 7fr); }
+.teacher .surface {
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: var(--surface-panel);
+}
+.teacher :is(h2,h3,h4) { margin: 0; }
+.teacher h3 { font-size: 16px; }
+.teacher .stack, .bank-column, .module-column { display: grid; gap: 16px; min-width: 0; }
+.teacher .muted, .empty { color: var(--text-secondary); }
+.teacher button, .teacher .button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font: 600 14px/20px var(--body-font);
+}
+.teacher button:hover, .teacher .button:hover { border-color: var(--action-primary); }
+.teacher button:disabled { opacity: .6; cursor: wait; }
+.teacher button.primary, .teacher [aria-pressed='true'] {
+  background: var(--action-primary); color: var(--on-action); border-color: var(--action-primary);
+}
+.teacher .notice-box { display: grid; gap: 8px; justify-items: start; overflow-wrap: anywhere; }
+.teacher .panel-selector { display: none; }
+.teacher :is(input,textarea) {
+  min-width: 0; width: 100%; padding: 10px 12px; border: 1px solid var(--border-control);
+  border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font: inherit;
+}
+.teacher label { display: grid; gap: 5px; font-weight: 500; min-width: 0; }
+.teacher textarea { resize: vertical; min-height: 70px; }
+.teacher a { color: var(--link-text); }
+@media (max-width: 760px) {
+  .teacher { gap: 16px; }
+  .teacher-forms, .review-grid { grid-template-columns: 1fr; }
+  .teacher .panel-selector { display: flex; gap: 8px; }
+  .teacher[data-panel='bank'] .module-column, .teacher[data-panel='module'] .bank-column { display: none; }
+  .teacher .surface { padding: 16px; }
+}
