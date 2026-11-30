@@ -71,7 +71,11 @@ function PdfPreview({ info }) {
       {pdf.pending && <p role="status">Memuat PDF…</p>}
       {(pdf.error || viewerFailed) && <div className="notice-box">
         <p role="status">Pratinjau PDF tidak tersedia. Buka berkas langsung atau baca potongan di bawah.</p>
-        <button onClick={pdf.retry}>Coba lagi</button></div>}
+        <button onClick={pdf.retry}>Coba lagi</button>
+        {info.potongan[0] && <div className="paper-excerpt">
+          <small>Cuplikan teks modul · Halaman {info.potongan[0].page}</small>
+          <strong>{info.potongan[0].heading}</strong><p>{info.potongan[0].text.slice(0, 320)}{info.potongan[0].text.length > 320 && '…'}</p>
+        </div>}</div>}
       {url && pdf.data && !viewerFailed && <iframe title={'Pratinjau ' + info.filename} src={url} onError={() => setViewerFailed(true)} />}
     </div>
   )
@@ -98,7 +102,10 @@ export function ModuleReader({ modul, source }) {
         <p className="muted">Daftar potongan terindeks</p>
         {info.potongan.map(chunk => <article className="chunk stack" data-selected={chunk === match} key={chunk.chunk_id} id={'chunk-' + chunk.chunk_id} tabIndex="-1">
           <span className="mono">{chunk.chunk_id} · Halaman {chunk.page}</span>
-          <strong>{chunk.heading}</strong><p>{chunk.text}</p>
+          <strong>{chunk.heading}</strong>
+          <details key={chunk.chunk_id + String(chunk === match)} open={chunk === match || undefined}>
+            <summary>Baca potongan</summary><p>{chunk.text}</p>
+          </details>
         </article>)}
       </>}
     </section>

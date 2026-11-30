@@ -119,3 +119,9 @@
 .teacher .item-actions { border: 0; padding: 0; margin: 0; min-width: 0; }
 .teacher button.quiet { border-color: transparent; color: var(--link-text); background: transparent; }
 .teacher fieldset:disabled button { opacity: .6; cursor: wait; }
+.paper-excerpt { width: 100%; padding: 16px; border-radius: 6px; background: var(--surface-paper); color: #20243a; }
+.teacher .paper-excerpt small { color: #485269; }
+.paper-excerpt p { margin-top: 7px; font-size: 13px; }
+.chunk summary { cursor: pointer; color: var(--link-text); padding-block: 4px; }
+.chunk details[open] p { margin-top: 8px; }
+.file-picker img, .source-pill img, .status-badge img { flex: none; }

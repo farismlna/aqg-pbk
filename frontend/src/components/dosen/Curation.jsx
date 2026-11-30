@@ -11,6 +11,7 @@ export function useCuration(refresh, announce) {
   const active = useRef(new Set())
   const [pending, setPending] = useState(new Set())
   const [result, setResult] = useState(null)
+  const [dialogError, setDialogError] = useState('')
 
   async function submit(action, stored, body, dismiss) {
     const id = stored.item.item_id
@@ -19,6 +20,7 @@ export function useCuration(refresh, announce) {
     setPending(new Set(active.current))
     setResult(null)
     announce('')
+    setDialogError('')
     try {
       const response = await operations[action](id, body)
       if (action === 'regenerate') {
@@ -28,22 +30,31 @@ export function useCuration(refresh, announce) {
         announce(id + ' sekarang berstatus ' + statusNames[response.status] + '.')
       }
       refresh()
+      dismiss?.()
     } catch (error) {
       announce(id + ' · ' + error.message)
-      if (error.status === 404 || error.status === 409) refresh()
+      if (error.status === 404 || error.status === 409) {
+        refresh()
+        dismiss?.()
+      } else {
+        setDialogError(error.message)
+      }
     } finally {
       active.current.delete(id)
       setPending(new Set(active.current))
-      dismiss?.()
       requestAnimationFrame(() => {
         if (!document.querySelector('dialog[open]')) document.getElementById('bank-heading')?.focus()
       })
     }
   }
-  return { pending, submit, clearResult: () => setResult(null), result: result && <GenerationResult result={result} /> }
+  function clearResult() {
+    setDialogError('')
+    setResult(null)
+  }
+  return { pending, submit, clearResult, dialogError, result: result && <GenerationResult result={result} /> }
 }
 
-export function ActionDialog({ dialog, pending, onClose, onSubmit }) {
+export function ActionDialog({ dialog, pending, error, onClose, onSubmit }) {
   const { action, stored } = dialog
   const item = stored.item
   function confirm(event) {
@@ -67,6 +78,7 @@ export function ActionDialog({ dialog, pending, onClose, onSubmit }) {
         <label>Konsep kunci opsional (pisah koma)<input name="concepts" /></label>
         <label>Limit opsional (1–10)<input name="limit" type="number" min="1" max="10" placeholder="1" /></label>
       </fieldset>}
+      {error && <p className="error-box" role="alert">{error}</p>}
       <div className="dialog-footer"><button type="button" onClick={onClose} disabled={pending}>Batal</button>
         <button className="primary" disabled={pending}>{pending ? 'Memproses…' : labels[action]}</button></div>
     </form>

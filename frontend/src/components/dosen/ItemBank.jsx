@@ -74,7 +74,7 @@ export default function ItemBank({ bank, onSource, theme, onToggleTheme }) {
       </fieldset>
     </ItemCard>)}
     {actions.result}
-    {dialog && <ActionDialog dialog={dialog} pending={actions.pending.has(dialog.stored.item.item_id)}
+    {dialog && <ActionDialog dialog={dialog} error={actions.dialogError} pending={actions.pending.has(dialog.stored.item.item_id)}
       onClose={() => setDialog(null)} onSubmit={body => actions.submit(dialog.action, dialog.stored, body, () => setDialog(null))} />}
     {editing && <EditItem id={editing} onClose={() => setEditing(null)} onStale={bank.retry} onSave={saved}
       theme={theme} onToggleTheme={onToggleTheme} />}
