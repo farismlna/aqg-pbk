@@ -24,7 +24,7 @@ Purwarupa pembangkit soal Python yang ter-grounding ketat pada modul dosen, deng
 - [Memulai](#memulai)
 - [Penggunaan](#penggunaan)
 - [API (Fase 3)](#api-fase-3)
-- [Frontend (Fase 4)](#frontend-fase-4)
+- [Frontend (React)](#frontend-react)
 - [Struktur Proyek](#struktur-proyek)
 - [Pengujian](#pengujian)
 - [Dokumentasi](#dokumentasi)
@@ -73,7 +73,7 @@ Repo ini adalah monorepo: backend Python ada di folder `backend/` (berkas ini), 
 | scikit-learn | Retriever TF-IDF + cosine similarity. |
 | pycodestyle | Linter PEP 8 untuk gaya kode soal. |
 | sqlite3 (bawaan Python) | Penyimpanan lokal butir soal dan jejak jawaban. |
-| HTML, CSS, JavaScript vanila | Frontend Fase 4 tanpa build dan tanpa aset luar. |
+| Vite + React 19 (JavaScript) | Frontend hasil migrasi M1–M4; build disalin ke backend/app/static. |
 | pytest | Pengujian otomatis. |
 | reportlab | Pembuat PDF modul demo (hanya untuk pengembangan). |
 
@@ -176,7 +176,7 @@ http://127.0.0.1:8000/api/health
 Respons yang diharapkan:
 
 ```json
-{"status": "ok", "version": "0.4.0-phase4", "language": "Python 3.10+", "python_target": "3.13", "tokenizer": "cl100k_base", "mode": "replay"}
+{"status": "ok", "version": "0.5.0-m4", "language": "Python 3.10+", "python_target": "3.13", "tokenizer": "cl100k_base", "mode": "replay"}
 ```
 
 Sebelum demo, hapus `data/aqg.db` bila ada, supaya database mulai dari keadaan kosong. Berkas itu dibuat ulang otomatis saat server berjalan dan tidak ikut di-commit.
@@ -202,11 +202,9 @@ Penyimpanan memakai SQLite lokal (`data/aqg.db`, diabaikan git). Modul hasil upl
 
 Galat dijawab tanpa traceback mentah: 404 bila tidak ditemukan, 409 bila transisi status tidak sah, 422 bila validator atau UUID sesi tidak sah, dan 500 dengan pesan umum bila galat tak terduga.
 
-## Frontend (Fase 4)
+## Frontend (React)
 
-Jalankan server dengan `uvicorn app.main:app --reload`, lalu buka `http://127.0.0.1:8000/` di browser. Teacher Dashboard ada di `#/dosen` (upload modul, generate, kurasi, panel PDF dan potongan), Student View ada di `#/siswa` (satu soal per layar, umpan balik langsung, rekap sesi). Frontend memakai HTML, CSS, dan JavaScript vanila tanpa build, dan semua teks dari server ditampilkan dengan aman tanpa HTML mentah. Status soal selalu memakai teks dan ikon, bukan warna saja, dan semua pasangan warna memenuhi kontras minimal 4,5:1.
-
-Frontend ini sedang dimigrasi ke Vite + React (lihat Roadmap). Sampai frontend React lolos daftar periksa browser, frontend vanila ini tetap yang dipakai presentasi.
+Jalankan server dengan uvicorn app.main:app --reload, lalu buka http://127.0.0.1:8000/ di browser. Teacher Dashboard ada di #/dosen (upload modul, generate, kurasi, panel PDF dan potongan), Student View ada di #/siswa (satu soal per layar, umpan balik langsung, rekap sesi). Frontend adalah hasil build Vite + React yang disalin ke backend/app/static (lihat frontend/ untuk kodenya; alur dev memakai pnpm dev di :5173). Semua teks dari server ditampilkan dengan aman tanpa HTML mentah. Status soal selalu memakai teks dan ikon, bukan warna saja, dan semua pasangan warna memenuhi kontras minimal 4,5:1.
 
 ## Struktur Proyek
 
@@ -220,7 +218,7 @@ backend/
 │   ├── quiz.py                  # Penilaian dan umpan balik siswa
 │   ├── schemas.py               # Skema Pydantic: Item, Planner, ValidationReport, API
 │   ├── storage.py               # Penyimpanan SQLite
-│   ├── static/                  # Frontend vanila (index.html, style.css, app.js)
+│   ├── static/                  # Hasil build React (index.html, assets/)
 │   ├── pipeline/
 │   │   ├── tokens.py            # Penghitung token dan anggaran token
 │   │   ├── ingest.py            # Pembaca PDF modul
@@ -294,7 +292,7 @@ Hasil yang diharapkan dari `pytest` adalah `100 passed`. Pengujian orchestrator 
 - [x] **Fase 3**: API dan penyimpanan (Teacher Dashboard API, kurasi, dan publish).
 - [x] **Fase 4**: Frontend Teacher Dashboard dan Student View.
 - [x] **Fase 5**: Integrasi dan penguatan demo (dokumen final, naskah demo, verifikasi clean checkout, tag per fase).
-- [ ] **Migrasi frontend ke React (M0–M4)**: M0 restructure monorepo (backend/ + frontend/), M1 scaffold Vite + React, M2 Dasbor Dosen, M3 Student View, M4 polish dan daftar periksa browser. Backend tidak berubah; kontrak API tetap.
+- [x] **Migrasi frontend ke React (M0–M4)**: M0 restructure monorepo (backend/ + frontend/), M1 scaffold Vite + React, M2 Dasbor Dosen, M3 Student View, M4 polish, daftar periksa browser, dan backend/app/static diganti hasil build React.
 
 ## Peringatan Penting
 

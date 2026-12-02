@@ -1,9 +1,9 @@
 """Titik masuk FastAPI.
 
 Menyediakan health check, route Fase 3 (modul, kurasi
-dosen, dan kuis siswa), dan frontend Fase 4 (HTML, CSS,
-dan JavaScript vanila dari folder app/static). Galat tak
-terduga dijawab 500 dengan pesan umum, tanpa traceback
+dosen, dan kuis siswa), dan frontend React (hasil build 
+Vite dari folder frontend/, disalin ke app/static). Galat 
+tak terduga dijawab 500 dengan pesan umum, tanpa traceback
 mentah.
 """
 
@@ -16,7 +16,7 @@ from app.api import router
 
 STATIC_DIR = config.BASE_DIR / "app" / "static"
 
-app = FastAPI(title="AQG-DDP Prototype", version="0.4.0-phase4")
+app = FastAPI(title="AQG-DDP Prototype", version="0.5.0-m4")
 app.include_router(router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
@@ -40,7 +40,7 @@ def index():
 def health():
     return {
         "status": "ok",
-        "version": "0.4.0-phase4",
+        "version": "0.5.0-m4",
         "language": "Python 3.10+",
         "python_target": "3.13",
         "tokenizer": config.TOKENIZER_NAME,

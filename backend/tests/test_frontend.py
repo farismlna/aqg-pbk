@@ -5,6 +5,7 @@ modul, dan pilihan kuis yang memuat kunci sebagai salah
 satu pilihan tanpa penanda. Alur klik di browser diperiksa
 manual dengan daftar periksa Fase 4, bukan di sini.
 """
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -30,18 +31,23 @@ def test_halaman_utama_mengembalikan_html():
     assert respons.status_code == 200
     assert "text/html" in respons.headers["content-type"]
     assert "AQG-DDP" in respons.text
-    assert "/static/app.js" in respons.text
-    assert "/static/style.css" in respons.text
+    assert "/static/assets/" in respons.text
+    assert 'id="root"' in respons.text
 
 
 def test_berkas_statis_terlayani():
-    css = client.get("/static/style.css")
-    assert css.status_code == 200
-    assert "status-published" in css.text
-    js = client.get("/static/app.js")
+    halaman = client.get("/")
+    cocok_js = re.search(r'src="(/static/assets/[^"]+\.js)"', halaman.text)
+    assert cocok_js is not None
+    js = client.get(cocok_js.group(1))
     assert js.status_code == 200
-    assert "/api/quiz/session" in js.text
-    assert "innerHTML" not in js.text
+    assert "/quiz/session" in js.text
+    assert "aqg-sesi" in js.text
+    cocok_css = re.search(r'href="(/static/assets/[^"]+\.css)"', halaman.text)
+    assert cocok_css is not None
+    css = client.get(cocok_css.group(1))
+    assert css.status_code == 200
+    assert "status-badge" in css.text
 
 
 def test_berkas_modul_demo_adalah_pdf():
