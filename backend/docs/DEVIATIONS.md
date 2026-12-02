@@ -180,3 +180,18 @@ yang berbeda dan sudah digantikan oleh repo ini.
     menolaknya dengan 422; jawaban yang sedang dikirim lalu diulang sekali
     dengan sesi baru. Posisi soal tidak disimpan, jadi pindah ke peran
     Dosen lalu kembali memulai lagi dari Soal 1 dengan sesi yang sama.
+
+## Migrasi frontend M4
+
+28. **Frontend vanila diganti hasil build React.** Isi
+    `backend/app/static` (dulu `index.html`, `app.js`, `style.css`
+    vanila) diganti seluruhnya dengan hasil `pnpm build` dari
+    `frontend/` (`index.html`, `assets/`, dan aset lainnya).
+    `vite.config.js` memakai `base: '/static/'` karena
+    `backend/app/main.py` menyajikan `index.html` di `/` dan
+    me-mount aset di `/static`; tanpa base itu aset diminta ke
+    `/assets/...` dan 404. Route di `main.py` tidak berubah, hanya
+    nomor versi yang naik ke `0.5.0-m4`. Alur dev tidak berubah:
+    `pnpm dev` di `:5173` dengan proxy `/api` ke backend. Setiap
+    perubahan frontend harus di-build ulang dan disalin lagi ke
+    `backend/app/static` sebelum di-commit.
