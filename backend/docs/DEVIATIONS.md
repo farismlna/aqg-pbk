@@ -204,4 +204,7 @@ yang berbeda dan sudah digantikan oleh repo ini.
     Normalisasi mengganti entri riwayat saat ini. Pilihan peran merupakan navigasi.
     Beranda menghitung soal terbit melalui `GET /api/quiz`. Permintaan yang gagal
     menyembunyikan baris jumlah. Sesi anonim dibuat saat masuk ke Kuis Mahasiswa.
-    K07 menetapkan versi API `0.6.0-m5`.
+    K07 menetapkan versi API `0.6.0-m5`. Proposal §1.4 poin 4 membatasi
+    purwarupa antarmuka pada dua layar utama, Teacher Dashboard dan Student
+    View. Beranda dan Panduan Demo adalah layar pengantar tambahan yang
+    mengarah ke kedua layar itu, tanpa mengubah fungsinya.
