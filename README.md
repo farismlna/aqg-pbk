@@ -93,3 +93,10 @@ Proposal disusun bersama oleh Kelompok 13.
 | Faris Maulana Al Ba I | Restrukturisasi monorepo (M0), backend dan 100 tes, integrasi dan review, peralihan ke build React (M4) |
 | Ernando Febrian | Scaffold Vite, rute, dan `api.js` (M1), Dasbor Kurasi Dosen (M2), desain dan implementasi Beranda serta Panduan Demo (M5) |
 | Candra Afriansyah | Kuis Mahasiswa (M3), review alur Mahasiswa pada M5, umpan balik replay (M6) |
+
+### Batas dan tindak lanjut
+
+- Mode replay bukan LLM live: kandidat soal dibaca dari berkas replay yang sudah disiapkan.
+- Sandbox bukan batas keamanan sungguhan: kode dijalankan di subprocess lokal dengan batas waktu dan ukuran keluaran.
+- Modul unggahan hanya hidup selama server berjalan: restart mengembalikan modul demo.
+- Kualitas umpan balik dan manfaat pembelajaran masih memerlukan penilaian. Skor kelayakan ahli dan SUS di proposal adalah usulan target dan baru dilaporkan bila data penilaiannya sudah dikumpulkan.
