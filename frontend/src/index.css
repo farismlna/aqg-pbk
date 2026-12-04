@@ -212,10 +212,12 @@ h2 { font-size: 20px; line-height: 28px; letter-spacing: -.25px; }
 }
 .switch-thumb {
   position: absolute; left: 3px; top: 2px; width: 16px; height: 16px;
-  border-radius: 50%; background-position: -4px -3px;
+  border-radius: 50%; overflow: hidden;
 }
 .theme-switch[aria-checked='true'] .switch-track { background: var(--action-primary); border-color: var(--action-primary); }
-.theme-switch[aria-checked='true'] .switch-thumb { transform: translateX(16px); background-position: -20px -3px; }
+.theme-switch[aria-checked='true'] .switch-thumb { transform: translateX(16px); }
+.switch-thumb img { display: block; margin: -3px 0 0 -4px; }
+.theme-switch[aria-checked='true'] .switch-thumb img { margin-left: -20px; }
 @media (prefers-reduced-motion: no-preference) {
   .switch-thumb { transition: transform 160ms ease-out; }
 }

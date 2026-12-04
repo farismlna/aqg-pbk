@@ -161,8 +161,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .guide-section.current:focus-within { animation: sorot-bagian 1s ease-out; }
   .page-panduan, .page-dosen, .page-siswa { animation: buka-halaman 140ms ease-out; }
-  .theme-switch img:first-child { transition: transform 160ms ease-out; }
-  .theme-switch[aria-checked='true'] img:first-child { transform: rotate(15deg); }
+  .theme-switch > img:first-child { transition: transform 160ms ease-out; }
+  .theme-switch[aria-checked='true'] > img:first-child { transform: rotate(15deg); }
 }
 @media (max-width: 800px) {
   .page-panduan { padding: 24px 16px 32px; gap: 20px; }
