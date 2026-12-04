@@ -195,3 +195,13 @@ yang berbeda dan sudah digantikan oleh repo ini.
     `pnpm dev` di `:5173` dengan proxy `/api` ke backend. Setiap
     perubahan frontend harus di-build ulang dan disalin lagi ke
     `backend/app/static` sebelum di-commit.
+
+## Beranda dan Panduan Demo M5
+
+29. **Beranda menjadi tujuan awal.** Hash kosong dan rute tak dikenal membuka `#/`.
+    Tautan langsung `#/dosen` dan `#/siswa` tetap tersedia. Daftar isi Panduan
+    memakai `#/panduan/<bagian>` karena aplikasi sudah memakai hash untuk navigasi.
+    Normalisasi mengganti entri riwayat saat ini. Pilihan peran merupakan navigasi.
+    Beranda menghitung soal terbit melalui `GET /api/quiz`. Permintaan yang gagal
+    menyembunyikan baris jumlah. Sesi anonim dibuat saat masuk ke Kuis Mahasiswa.
+    K07 menetapkan versi API `0.6.0-m5`.

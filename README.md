@@ -11,14 +11,14 @@ Purwarupa pembangkit soal Python dengan distraktor berbasis miskonsepsi untuk ma
 
 </div>
 
-Monorepo dengan dua bagian: `backend/` (Python/FastAPI, Fase 1–5 selesai, 100 test lolos) dan `frontend/` (Vite + React, migrasi M0–M4 sedang berjalan).
+Monorepo dengan dua bagian: `backend/` (Python/FastAPI, pipeline replay, kurasi, dan kuis) dan `frontend/` (Vite + React, Beranda, Panduan Demo, Dasbor Dosen, dan Kuis Mahasiswa).
 
 ## Struktur
 
 ```
 aqg-pbk/
-├── backend/    # Python/FastAPI: API, pipeline, validator, kuis, frontend vanila
-├── frontend/   # Vite + React (dibuat di M1)
+├── backend/    # Python/FastAPI: API, pipeline, validator, kuis, dan bundel React produksi
+├── frontend/   # sumber aplikasi React + Vite
 ├── README.md   # Berkas ini
 └── .gitignore
 ```
@@ -41,10 +41,12 @@ Detail lengkap ada di [`backend/README.md`](backend/README.md).
 ```powershell
 cd frontend
 pnpm install --frozen-lockfile
-pnpm dev                   # http://localhost:5173/
+pnpm dev                   # http://localhost:5173/static/
 ```
 
 Jalankan FastAPI di port 8000 pada terminal terpisah. Vite meneruskan permintaan `/api` ke FastAPI. Proyek mengunci pnpm 10.32.1 dan memakai Node 20.19+ pada lini 20 atau Node 22.12+.
+
+Versi produksi dibuka dari FastAPI di [Beranda](http://127.0.0.1:8000/). Untuk setup, rute, dan sinkronisasi bundel, lihat [panduan frontend](frontend/README.md).
 
 ### Dasbor Kurasi Dosen (M2)
 

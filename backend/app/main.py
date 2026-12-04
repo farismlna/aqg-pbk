@@ -16,7 +16,7 @@ from app.api import router
 
 STATIC_DIR = config.BASE_DIR / "app" / "static"
 
-app = FastAPI(title="AQG-DDP Prototype", version="0.5.0-m4")
+app = FastAPI(title="AQG-DDP Prototype", version="0.6.0-m5")
 app.include_router(router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
@@ -40,7 +40,7 @@ def index():
 def health():
     return {
         "status": "ok",
-        "version": "0.5.0-m4",
+        "version": app.version,
         "language": "Python 3.10+",
         "python_target": "3.13",
         "tokenizer": config.TOKENIZER_NAME,
