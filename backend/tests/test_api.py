@@ -6,6 +6,8 @@ yang bocor antar pengujian dan tidak ada berkas yang
 tertulis ke folder data proyek.
 """
 
+import json
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -155,7 +157,13 @@ def test_kuis_menyembunyikan_kunci_dan_menilai_jawaban():
     )
     assert salah.status_code == 200
     assert salah.json()["correct"] is False
-    assert salah.json()["feedback"]["diagnosis"] == "Anda mungkin mengira ..."
+    # Umpan balik harus sama dengan fixture replay, sehingga tes tidak
+    # perlu diubah setiap kali teks umpan balik direvisi.
+    fixture = json.loads(
+        (config.REPLAY_DIR / "01-mcq-01-good.json").read_text(encoding="utf-8")
+    )
+    pengecoh_b = next(d for d in fixture["distractors"] if d["option_id"] == "B")
+    assert salah.json()["feedback"] == pengecoh_b["feedback"]
     assert salah.json()["expected_output"] == "40"
     # Jawaban benar isian rumpang.
     benar = client.post(
