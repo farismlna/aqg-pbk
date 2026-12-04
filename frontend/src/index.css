@@ -3,6 +3,10 @@
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 
 :root[data-theme='dark'] {
+  --action-on-primary: #17172b;
+  --code-highlight: #131926;
+  --code-line-number: #9aa7c0;
+  --status-success-accent: #bff2d5;
   color-scheme: dark;
   --link-text: #c9c4ff;
   --text-primary: #f2f3f8;
@@ -28,6 +32,10 @@
   --status-approved-text: #f2f3f8;
 }
 :root[data-theme='light'] {
+  --action-on-primary: #ffffff;
+  --code-highlight: #e4e8f4;
+  --code-line-number: #4b5771;
+  --status-success-accent: #15543a;
   color-scheme: light;
   --link-text: #4131ab;
   --text-primary: #20243a;
