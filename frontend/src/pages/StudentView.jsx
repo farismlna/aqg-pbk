@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import spotKosong from '../assets/m5/spot-kuis-kosong-s02.png'
 import useKuis from '../hooks/useKuis'
 import QuizProgress from '../components/siswa/QuizProgress'
 import QuestionCard from '../components/siswa/QuestionCard'
@@ -21,7 +23,7 @@ function LoadError({ error, onRetry }) {
   return (
     <section className="quiz-card tone-error">
       <p className="state-title error">Gagal membuat sesi atau memuat soal</p>
-      <Notice title={offline ? 'Gagal terhubung ke server kuis' : 'Server menolak permintaan'} focus>
+      <Notice title={offline ? 'Gagal terhubung ke server kuis' : 'Server menolak permintaan'}>
         {error?.message}
       </Notice>
       <button type="button" className="btn primary fit" onClick={onRetry}>Coba muat ulang</button>
@@ -32,10 +34,14 @@ function LoadError({ error, onRetry }) {
 function Empty({ onRetry }) {
   return (
     <section className="quiz-card empty-state" aria-labelledby="empty-title">
+      <img className="empty-spot" src={spotKosong} alt="Ilustrasi modul Python terhubung ke kartu kuis yang menunggu soal diterbitkan dosen" />
       <p className="card-label">KUIS MAHASISWA · #/siswa</p>
       <h2 id="empty-title" className="summary-title">Belum ada soal terbit.</h2>
-      <p className="lead">Dosen belum menerbitkan butir soal untuk sesi latihan ini. Setelah soal diterbitkan pada Dasbor Dosen, klik Muat ulang untuk mulai berlatih.</p>
-      <button type="button" className="btn primary" onClick={onRetry}>Muat ulang</button>
+      <p className="lead">Setelah dosen menerbitkan soal di Dasbor Dosen, klik Muat ulang untuk mulai berlatih. Sedang menjalankan demo dari awal? Ikuti Panduan Demo.</p>
+      <div className="button-row">
+        <button type="button" className="btn primary" onClick={onRetry}>Muat ulang</button>
+        <a className="btn" href="#/panduan/dosen">Lihat Panduan Demo</a>
+      </div>
       <p className="micro-mono">Sesi anonim aktif · Tidak memerlukan nama atau NIM</p>
     </section>
   )
@@ -44,6 +50,13 @@ function Empty({ onRetry }) {
 export default function StudentView({ health }) {
   const kuis = useKuis()
   const { phase, item, answer } = kuis
+  // Kartu soal pertama setelah rute dibuka tidak merebut fokus dari judul
+  // halaman. Setelah kuis pernah tampil (mis. kembali dari rekap atau muat
+  // ulang), kartu yang dipasang ulang memfokuskan judul soalnya sendiri.
+  const [hasPresented, setHasPresented] = useState(false)
+  useEffect(() => {
+    if (phase !== 'loading' && !hasPresented) setHasPresented(true)
+  }, [phase, hasPresented])
 
   return (
     <div className="student">
@@ -54,7 +67,7 @@ export default function StudentView({ health }) {
       {phase === 'question' && item && (
         <>
           <QuizProgress index={kuis.index} total={kuis.items.length} topic={item.topic} />
-          <QuestionCard item={item} answer={answer} attempts={kuis.attempts[item.item_id] || 0} onSubmit={kuis.submit} />
+          <QuestionCard focusOnMount={hasPresented} item={item} answer={answer} attempts={kuis.attempts[item.item_id] || 0} onSubmit={kuis.submit} />
           {answer.result ? (
             <FeedbackPanel result={answer.result} isLast={kuis.index + 1 >= kuis.items.length}
               onRetry={kuis.retry} onNext={kuis.next} />

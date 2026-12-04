@@ -20,7 +20,7 @@ function optionState(option, answer) {
   return answer.error ? 'failed' : 'idle'
 }
 
-const OPTION_TAG = { correct: 'Benar', wrong: 'Pilihanmu', failed: 'Belum terkirim' }
+const OPTION_TAG = { correct: 'Benar', wrong: 'Pilihan Anda', failed: 'Belum terkirim' }
 
 function Options({ item, answer, onSubmit }) {
   const group = useRef(null)
@@ -67,12 +67,14 @@ function BlankField({ item, answer, onSubmit }) {
   const [value, setValue] = useState(answer.chosen || '')
   const [empty, setEmpty] = useState(false)
   const input = useRef(null)
+  const previousChoice = useRef(answer.chosen)
   const locked = answer.pending || Boolean(answer.result)
   const line = blankLine(item.code)
 
   useEffect(() => {
     setValue(answer.chosen || '')
-    if (!answer.chosen) input.current?.focus({ preventScroll: true })
+    if (previousChoice.current && !answer.chosen) input.current?.focus({ preventScroll: true })
+    previousChoice.current = answer.chosen
   }, [item.item_id, answer.chosen])
 
   function send(event) {
@@ -96,7 +98,7 @@ function BlankField({ item, answer, onSubmit }) {
         </p>
       )}
       <label className="field">
-        <span className="field-label">Jawabanmu</span>
+        <span className="field-label">Jawaban Anda</span>
         <input ref={input} value={value} readOnly={locked} aria-invalid={empty || undefined}
           aria-describedby="blank-help" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
           placeholder="Ketik kata kunci Python…" onChange={(event) => { setValue(event.target.value); setEmpty(false) }} />
@@ -116,12 +118,16 @@ function BlankField({ item, answer, onSubmit }) {
   )
 }
 
-export default function QuestionCard({ item, answer, attempts, onSubmit }) {
+export default function QuestionCard({ item, answer, attempts, onSubmit, focusOnMount }) {
   const heading = useRef(null)
+  const previousItem = useRef(focusOnMount ? null : item.item_id)
   const isMcq = item.item_format === 'mcq'
   const filled = !isMcq && answer.result?.correct ? answer.chosen : null
 
-  useEffect(() => { heading.current?.focus({ preventScroll: true }) }, [item.item_id])
+  useEffect(() => {
+    if (previousItem.current !== item.item_id) heading.current?.focus({ preventScroll: true })
+    previousItem.current = item.item_id
+  }, [item.item_id])
 
   return (
     <section className={'quiz-card ' + (answer.result ? (answer.result.correct ? 'is-correct' : 'is-wrong') : '')}
@@ -135,7 +141,7 @@ export default function QuestionCard({ item, answer, attempts, onSubmit }) {
       {answer.error && (
         <>
           <Notice title="Pengiriman belum dapat dikonfirmasi" focus>
-            {answer.error} Pilihanmu tetap disimpan di layar; backend mencatat setiap kiriman yang diterimanya.
+            {answer.error} Pilihan Anda tetap disimpan di layar; backend mencatat setiap kiriman yang diterimanya.
           </Notice>
           {isMcq && (
             <button type="button" className="btn primary fit" onClick={() => onSubmit(answer.chosen)}>

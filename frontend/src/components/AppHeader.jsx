@@ -6,7 +6,8 @@ import ThemeSwitch from './ThemeSwitch'
 
 function RoleNav({ role }) {
   return (
-    <nav aria-label="Peran">
+    <nav aria-label="Navigasi utama">
+      <a href="#/panduan" aria-current={role === 'panduan' ? 'page' : undefined}>Panduan Demo</a>
       <a href="#/dosen" aria-current={role === 'dosen' ? 'page' : undefined}>Dosen</a>
       <a href="#/siswa" aria-current={role === 'siswa' ? 'page' : undefined}>Mahasiswa</a>
     </nav>
@@ -14,19 +15,20 @@ function RoleNav({ role }) {
 }
 
 export default function AppHeader({ role, theme, onToggleTheme, health }) {
+  const appHealth = (role === 'dosen' || role === 'siswa') && health
   return (
     <header className="app-header">
       <div className="header-inner">
         <div className="brand-group">
-          <span className="brand">
+          <a className="brand" href="#/" aria-current={role === 'beranda' ? 'page' : undefined}>
             <img alt="" src={theme === 'dark' ? brandDark : brandLight} />
             AQG-DDP
-          </span>
-          {health && <span className="mode-badge">Mode {health.mode} · v{health.version.split('-')[0]}</span>}
+          </a>
+          {appHealth && <span className="mode-badge">Mode {health.mode} · v{health.version.split('-')[0]}</span>}
         </div>
         <RoleNav role={role} />
         <div className="header-tools">
-          {health && (
+          {appHealth && (
             <span className="server-info">
               {health.status === 'ok' && <img alt="" src={theme === 'dark' ? serverDark : serverLight} />}
               FastAPI · Py {health.python_target}

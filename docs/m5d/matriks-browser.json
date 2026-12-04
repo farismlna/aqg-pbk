@@ -1,0 +1,729 @@
+{
+  "commit": "a279f0b",
+  "browsers": {
+    "chrome": [
+      {
+        "page": "beranda",
+        "viewportWidth": 1440,
+        "theme": "dark",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 1429,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 1440,
+        "theme": "dark",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 2000,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 1440,
+        "theme": "dark",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 2186,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 1440,
+        "theme": "dark",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 963,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 1440,
+        "theme": "light",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 1429,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 1440,
+        "theme": "light",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 2000,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 1440,
+        "theme": "light",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 2186,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 1440,
+        "theme": "light",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 963,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 1024,
+        "theme": "dark",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 1618,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 1024,
+        "theme": "dark",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 2000,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 1024,
+        "theme": "dark",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 2430,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 1024,
+        "theme": "dark",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 963,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 1024,
+        "theme": "light",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 1618,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 1024,
+        "theme": "light",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 2000,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 1024,
+        "theme": "light",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 2430,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 1024,
+        "theme": "light",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 963,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 390,
+        "theme": "dark",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 2866,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 390,
+        "theme": "dark",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 3278,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 390,
+        "theme": "dark",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 3460,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 390,
+        "theme": "dark",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 1000,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 390,
+        "theme": "light",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 2866,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 390,
+        "theme": "light",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 3278,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 390,
+        "theme": "light",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 3460,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 390,
+        "theme": "light",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 1000,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 360,
+        "theme": "dark",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 2918,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 360,
+        "theme": "dark",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 3403,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 360,
+        "theme": "dark",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 3547,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 360,
+        "theme": "dark",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 1068,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 360,
+        "theme": "light",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 2918,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 360,
+        "theme": "light",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 3403,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 360,
+        "theme": "light",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 3547,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 360,
+        "theme": "light",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 1068,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 320,
+        "theme": "dark",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3038,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 320,
+        "theme": "dark",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3746,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 320,
+        "theme": "dark",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3743,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 320,
+        "theme": "dark",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 1111,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 320,
+        "theme": "light",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3038,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 320,
+        "theme": "light",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3746,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 320,
+        "theme": "light",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3743,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 320,
+        "theme": "light",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 1111,
+        "h1Count": 1
+      }
+    ],
+    "msedge": [
+      {
+        "page": "beranda",
+        "viewportWidth": 1440,
+        "theme": "dark",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 1429,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 1440,
+        "theme": "dark",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 2000,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 1440,
+        "theme": "dark",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 2186,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 1440,
+        "theme": "dark",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 963,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 1440,
+        "theme": "light",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 1429,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 1440,
+        "theme": "light",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 2000,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 1440,
+        "theme": "light",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 2186,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 1440,
+        "theme": "light",
+        "clientWidth": 1440,
+        "scrollWidth": 1440,
+        "documentHeight": 963,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 1024,
+        "theme": "dark",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 1618,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 1024,
+        "theme": "dark",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 2000,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 1024,
+        "theme": "dark",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 2430,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 1024,
+        "theme": "dark",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 963,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 1024,
+        "theme": "light",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 1618,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 1024,
+        "theme": "light",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 2000,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 1024,
+        "theme": "light",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 2430,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 1024,
+        "theme": "light",
+        "clientWidth": 1024,
+        "scrollWidth": 1024,
+        "documentHeight": 963,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 390,
+        "theme": "dark",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 2866,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 390,
+        "theme": "dark",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 3278,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 390,
+        "theme": "dark",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 3460,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 390,
+        "theme": "dark",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 1000,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 390,
+        "theme": "light",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 2866,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 390,
+        "theme": "light",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 3278,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 390,
+        "theme": "light",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 3460,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 390,
+        "theme": "light",
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "documentHeight": 1000,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 360,
+        "theme": "dark",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 2918,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 360,
+        "theme": "dark",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 3403,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 360,
+        "theme": "dark",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 3547,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 360,
+        "theme": "dark",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 1068,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 360,
+        "theme": "light",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 2918,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 360,
+        "theme": "light",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 3403,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 360,
+        "theme": "light",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 3547,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 360,
+        "theme": "light",
+        "clientWidth": 360,
+        "scrollWidth": 360,
+        "documentHeight": 1068,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 320,
+        "theme": "dark",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3038,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 320,
+        "theme": "dark",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3746,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 320,
+        "theme": "dark",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3743,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 320,
+        "theme": "dark",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 1111,
+        "h1Count": 1
+      },
+      {
+        "page": "beranda",
+        "viewportWidth": 320,
+        "theme": "light",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3038,
+        "h1Count": 1
+      },
+      {
+        "page": "panduan",
+        "viewportWidth": 320,
+        "theme": "light",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3746,
+        "h1Count": 1
+      },
+      {
+        "page": "dosen",
+        "viewportWidth": 320,
+        "theme": "light",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 3743,
+        "h1Count": 1
+      },
+      {
+        "page": "siswa",
+        "viewportWidth": 320,
+        "theme": "light",
+        "clientWidth": 320,
+        "scrollWidth": 320,
+        "documentHeight": 1111,
+        "h1Count": 1
+      }
+    ]
+  }
+}

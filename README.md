@@ -11,14 +11,14 @@ Purwarupa pembangkit soal Python dengan distraktor berbasis miskonsepsi untuk ma
 
 </div>
 
-Monorepo dengan dua bagian: `backend/` (Python/FastAPI, Fase 1–5 selesai, 100 test lolos) dan `frontend/` (Vite + React, migrasi M0–M4 sedang berjalan).
+Monorepo dengan dua bagian: `backend/` (Python/FastAPI, pipeline replay, kurasi, dan kuis) dan `frontend/` (Vite + React, Beranda, Panduan Demo, Dasbor Dosen, dan Kuis Mahasiswa).
 
 ## Struktur
 
 ```
 aqg-pbk/
-├── backend/    # Python/FastAPI: API, pipeline, validator, kuis, frontend vanila
-├── frontend/   # Vite + React (dibuat di M1)
+├── backend/    # Python/FastAPI: API, pipeline, validator, kuis, dan bundel React produksi
+├── frontend/   # sumber aplikasi React + Vite
 ├── README.md   # Berkas ini
 └── .gitignore
 ```
@@ -41,10 +41,12 @@ Detail lengkap ada di [`backend/README.md`](backend/README.md).
 ```powershell
 cd frontend
 pnpm install --frozen-lockfile
-pnpm dev                   # http://localhost:5173/
+pnpm dev                   # http://localhost:5173/static/
 ```
 
 Jalankan FastAPI di port 8000 pada terminal terpisah. Vite meneruskan permintaan `/api` ke FastAPI. Proyek mengunci pnpm 10.32.1 dan memakai Node 20.19+ pada lini 20 atau Node 22.12+.
+
+Versi produksi dibuka dari FastAPI di [Beranda](http://127.0.0.1:8000/). Untuk setup, rute, dan sinkronisasi bundel, lihat [panduan frontend](frontend/README.md).
 
 ### Dasbor Kurasi Dosen (M2)
 
@@ -61,3 +63,11 @@ Buka `http://localhost:5173/#/dosen` atau `http://localhost:5173/#/siswa`. Pada 
 **Verifikasi M1.** Instalasi bersih dengan lockfile dan build produksi lulus. Pengujian Chrome dan Edge mencakup kedua peran, navigasi kembali/maju, tema setelah reload, kegagalan per panel dan tombol coba lagi pada ukuran 1440, 1024, 390 dan 360 px. Seluruh 16 operasi client diuji melalui proxy dengan FastAPI dan SQLite sementara. Tes backend menghasilkan 100 lulus.
 
 **Catatan PDF untuk M2.** Dalam uji lokal, fungsi pengambil PDF membaca 5.371 byte dari modul demo lewat Chromium headless dan Node. Chrome dan Edge terpasang pada mesin uji menerima HTTP 204 untuk PDF yang sama. Saat membuat pratinjau, tangani respons kosong dan uji aksi buka/unduh pada peramban presentasi.
+
+## Studi Kasus AQG-DDP
+
+Pada latihan percabangan Python, hasil akhir saja belum menjelaskan cara mahasiswa menelusuri program. Purwarupa ini menghubungkan kandidat soal dengan potongan modul yang bisa diperiksa dosen. Dosen meninjau sumber dan hasil validasi sebelum menerbitkan soal. Setelah mahasiswa menjawab, kuis menampilkan diagnosis, penjelasan, dan langkah berikutnya serta menyimpan percobaan dalam sesi anonim.
+
+Pada modul demo, preset Percabangan menyediakan satu soal pilihan ganda dan satu isian rumpang. Panel sumber menunjuk halaman dan potongan asal masing-masing soal. Mode replay memakai kandidat yang sudah disiapkan. Kualitas umpan balik dan manfaat pembelajaran masih memerlukan penilaian. [Bukti kurasi dan publikasi M2](docs/m2/README.md)
+
+Hasil build, matriks uji browser, rekap percobaan dan perbandingan React dengan Figma tersedia di [laporan M5d](docs/m5d/README.md).

@@ -17,7 +17,7 @@ export function Notice({ tone = 'error', title, children, focus = false }) {
   return (
     <div ref={ref} className={'quiz-notice ' + tone} role={tone === 'error' ? 'alert' : 'status'}
       tabIndex={focus ? -1 : undefined}>
-      <Icon name={tone === 'error' ? 'errorlight' : 'warning'} />
+      <Icon name={tone === 'error' ? 'errorlight' : tone === 'info' ? 'info' : 'warning'} />
       <div><strong>{title}</strong>{children && <p>{children}</p>}</div>
     </div>
   )
