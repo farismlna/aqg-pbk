@@ -9,7 +9,9 @@ export default function ThemeSwitch({ theme, onToggle }) {
     <button className="theme-switch" type="button" role="switch" aria-checked={light} onClick={onToggle}>
       <img src={light ? sun : moon} alt="" />
       Mode terang
-      <img src={light ? switchLight : switchDark} alt="" />
+      <span className="switch-track" aria-hidden="true">
+        <span className="switch-thumb" style={{ backgroundImage: 'url(' + (light ? switchLight : switchDark) + ')' }} />
+      </span>
     </button>
   )
 }

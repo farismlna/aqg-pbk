@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import spotKosong from '../assets/m5/spot-kuis-kosong-s02.png'
 import useKuis from '../hooks/useKuis'
 import QuizProgress from '../components/siswa/QuizProgress'
@@ -22,7 +23,7 @@ function LoadError({ error, onRetry }) {
   return (
     <section className="quiz-card tone-error">
       <p className="state-title error">Gagal membuat sesi atau memuat soal</p>
-      <Notice title={offline ? 'Gagal terhubung ke server kuis' : 'Server menolak permintaan'} focus>
+      <Notice title={offline ? 'Gagal terhubung ke server kuis' : 'Server menolak permintaan'}>
         {error?.message}
       </Notice>
       <button type="button" className="btn primary fit" onClick={onRetry}>Coba muat ulang</button>
@@ -49,6 +50,10 @@ function Empty({ onRetry }) {
 export default function StudentView({ health }) {
   const kuis = useKuis()
   const { phase, item, answer } = kuis
+  const hasPresented = useRef(false)
+  useEffect(() => {
+    if (phase !== 'loading') hasPresented.current = true
+  }, [phase])
 
   return (
     <div className="student">
@@ -59,7 +64,7 @@ export default function StudentView({ health }) {
       {phase === 'question' && item && (
         <>
           <QuizProgress index={kuis.index} total={kuis.items.length} topic={item.topic} />
-          <QuestionCard item={item} answer={answer} attempts={kuis.attempts[item.item_id] || 0} onSubmit={kuis.submit} />
+          <QuestionCard focusOnMount={hasPresented.current} item={item} answer={answer} attempts={kuis.attempts[item.item_id] || 0} onSubmit={kuis.submit} />
           {answer.result ? (
             <FeedbackPanel result={answer.result} isLast={kuis.index + 1 >= kuis.items.length}
               onRetry={kuis.retry} onNext={kuis.next} />

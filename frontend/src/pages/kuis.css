@@ -13,7 +13,7 @@
 }
 
 /* Judul halaman tetap ada untuk pembaca layar; desain siswa tidak menampilkannya. */
-main:has(> .student) > h1, .student .sr-only {
+main:has(> .student) > h1:not(:focus-visible), .student .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }

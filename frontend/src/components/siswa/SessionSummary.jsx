@@ -28,7 +28,7 @@ export default function SessionSummary({ summary, items, mode, onRetry, onNewSes
         <p className="card-label">REKAP SESI LATIHAN</p>
         <h2 id="summary-title" tabIndex={-1} ref={heading} className="summary-title small">Rekap belum bisa dimuat</h2>
         <Notice title="Gagal memuat rekap dari server">
-          {summary.error} Data sesi aqg-sesi di peramban tetap aman, jadi kamu bisa mencoba lagi tanpa kehilangan riwayat percobaan.
+          {summary.error} Data sesi aqg-sesi di peramban tetap aman, sehingga Anda dapat mencoba lagi tanpa kehilangan riwayat percobaan.
         </Notice>
         <div className="button-row">
           <button type="button" className="btn primary" onClick={onRetry}>Coba muat rekap</button>
@@ -61,7 +61,7 @@ export default function SessionSummary({ summary, items, mode, onRetry, onNewSes
       ) : (
         <>
           <p className="lead">
-            Kamu menjawab {unique} soal terbit dengan {total} total percobaan
+            Anda menjawab {unique} soal terbit dengan {total} total percobaan
             {total > unique ? ' (termasuk percobaan ulang)' : ''}. Akurasi percobaan: {Math.round((correct / total) * 100)}%.
           </p>
           <dl className="stat-row">
