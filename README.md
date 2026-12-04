@@ -66,8 +66,20 @@ Buka `http://localhost:5173/#/dosen` atau `http://localhost:5173/#/siswa`. Pada 
 
 ## Studi Kasus AQG-DDP
 
-Pada latihan percabangan Python, hasil akhir saja belum menjelaskan cara mahasiswa menelusuri program. Purwarupa ini menghubungkan kandidat soal dengan potongan modul yang bisa diperiksa dosen. Dosen meninjau sumber dan hasil validasi sebelum menerbitkan soal. Setelah mahasiswa menjawab, kuis menampilkan diagnosis, penjelasan, dan langkah berikutnya serta menyimpan percobaan dalam sesi anonim.
+### Masalah pembelajaran
 
-Pada modul demo, preset Percabangan menyediakan satu soal pilihan ganda dan satu isian rumpang. Panel sumber menunjuk halaman dan potongan asal masing-masing soal. Mode replay memakai kandidat yang sudah disiapkan. Kualitas umpan balik dan manfaat pembelajaran masih memerlukan penilaian. [Bukti kurasi dan publikasi M2](docs/m2/README.md)
+Pada latihan percabangan Python, hasil akhir saja belum menjelaskan cara mahasiswa menelusuri program. Pengecoh yang mewakili miskonsepsi nyata dan umpan balik penjelasnya juga mahal dibuat dosen untuk setiap soal.
 
-Hasil build, matriks uji browser, rekap percobaan dan perbandingan React dengan Figma tersedia di [laporan M5d](docs/m5d/README.md).
+### Rancangan alur
+
+Alurnya **Modul → Kandidat → Kurasi → Kuis**. Purwarupa ini menghubungkan kandidat soal dengan potongan modul yang bisa diperiksa dosen. Dosen meninjau sumber dan hasil validasi sebelum menerbitkan soal. Setelah mahasiswa menjawab, kuis menampilkan diagnosis, penjelasan, dan langkah berikutnya serta menyimpan percobaan dalam sesi anonim. Beranda dan Panduan Demo mengantar pengunjung ke kedua peran.
+
+### Implementasi
+
+Backend FastAPI mengambil potongan modul dengan TF-IDF, membaca kandidat soal dari berkas replay, lalu menjalankan lima validator: skema, AST, lint, sandbox, dan isian rumpang. Frontend React dan Vite dilayani dari `backend/app/static` dengan rute hash `#/`, `#/panduan`, `#/dosen`, dan `#/siswa`. Penyimpangan dari proposal dan brief dicatat di [DEVIATIONS.md](backend/docs/DEVIATIONS.md).
+
+### Bukti
+
+Pada modul demo, preset Percabangan menyediakan satu soal pilihan ganda dan satu isian rumpang. Panel sumber menunjuk halaman dan potongan asal masing-masing soal. [Bukti kurasi dan publikasi M2](docs/m2/README.md)
+
+Hasil build, matriks uji browser, rekap percobaan dan perbandingan React dengan Figma tersedia di [laporan M5d](docs/m5d/README.md). Tangkapan layar: [Beranda Dark 1440](docs/m5d/bukti/beranda-1440-dark.png) · [Kuis kosong Light 390](docs/m5d/bukti/kuis-kosong-390-light.png) · [Rekap Chrome](docs/m5d/bukti/rekap-chrome-dark.png)
