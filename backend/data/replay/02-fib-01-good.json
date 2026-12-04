@@ -18,9 +18,9 @@
       "misconception_type": "syntax_error",
       "subtype": "independent-if",
       "feedback": {
-        "diagnosis": "Anda mungkin mengira ...",
-        "explanation": "Yang sebenarnya terjadi adalah ...",
-        "next_step": "Coba telusuri nilai variabel baris demi baris."
+        "diagnosis": "Anda mungkin mengira if pada baris 4 tetap tersambung dengan if pada baris 2.",
+        "explanation": "if selalu memulai percabangan baru yang diperiksa tersendiri. Dengan nilai = 95, kondisi nilai >= 75 juga True, sehingga program mencetak A lalu B. Kondisi lanjutan dalam satu rantai hanya diperiksa bila kondisi sebelumnya False.",
+        "next_step": "Gunakan elif untuk kondisi lanjutan dalam satu rantai, lalu telusuri lagi keluaran untuk nilai = 95."
       }
     },
     {
@@ -28,9 +28,9 @@
       "misconception_type": "syntax_error",
       "subtype": "else-if-separate",
       "feedback": {
-        "diagnosis": "Anda mungkin mengira ...",
-        "explanation": "Yang sebenarnya terjadi adalah ...",
-        "next_step": "Coba telusuri nilai variabel baris demi baris."
+        "diagnosis": "Anda mungkin menulis else if seperti pada Java, C, atau JavaScript.",
+        "explanation": "Python tidak mengenal else if sebagai kata kunci kondisi. Baris else if nilai >= 75: menimbulkan SyntaxError, sehingga program tidak berjalan sama sekali.",
+        "next_step": "Gunakan kata kunci tunggal elif untuk kondisi lanjutan, dengan titik dua di akhir baris dan indentasi yang sama."
       }
     }
   ],
