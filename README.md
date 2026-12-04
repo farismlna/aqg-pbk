@@ -83,3 +83,13 @@ Backend FastAPI mengambil potongan modul dengan TF-IDF, membaca kandidat soal da
 Pada modul demo, preset Percabangan menyediakan satu soal pilihan ganda dan satu isian rumpang. Panel sumber menunjuk halaman dan potongan asal masing-masing soal. [Bukti kurasi dan publikasi M2](docs/m2/README.md)
 
 Hasil build, matriks uji browser, rekap percobaan dan perbandingan React dengan Figma tersedia di [laporan M5d](docs/m5d/README.md). Tangkapan layar: [Beranda Dark 1440](docs/m5d/bukti/beranda-1440-dark.png) · [Kuis kosong Light 390](docs/m5d/bukti/kuis-kosong-390-light.png) · [Rekap Chrome](docs/m5d/bukti/rekap-chrome-dark.png)
+
+### Kontribusi
+
+Proposal disusun bersama oleh Kelompok 13.
+
+| Anggota | Kontribusi purwarupa |
+| --- | --- |
+| Faris Maulana Al Ba I | Restrukturisasi monorepo (M0), backend dan 100 tes, integrasi dan review, peralihan ke build React (M4) |
+| Ernando Febrian | Scaffold Vite, rute, dan `api.js` (M1), Dasbor Kurasi Dosen (M2), desain dan implementasi Beranda serta Panduan Demo (M5) |
+| Candra Afriansyah | Kuis Mahasiswa (M3), review alur Mahasiswa pada M5, umpan balik replay (M6) |
