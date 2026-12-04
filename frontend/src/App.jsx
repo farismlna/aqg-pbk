@@ -1,37 +1,45 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import AppHeader from './components/AppHeader'
-import { useHealth, useModul } from './hooks/useWorkspace'
+import { useHealth } from './hooks/useWorkspace'
 import DasborDosen from './pages/DasborDosen'
 import StudentView from './pages/StudentView'
-
-function currentRole() {
-  return window.location.hash === '#/siswa' ? 'siswa' : 'dosen'
-}
+import BerandaView from './pages/BerandaView'
+import PanduanView from './pages/PanduanView'
+import { parseHash, TITLES } from './routes'
 
 export default function App() {
-  const [role, setRole] = useState(currentRole)
+  const [route, setRoute] = useState(() => parseHash(location.hash))
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme)
+  const previous = useRef(route.canonical)
+  const main = useRef(null)
   const health = useHealth()
-  const modul = useModul()
-  const title = role === 'dosen' ? 'Dasbor Kurasi Dosen' : 'Kuis Mahasiswa'
-  const Page = role === 'dosen' ? DasborDosen : StudentView
+  const { page, bagian, canonical } = route
+  const title = TITLES[page]
 
   useEffect(() => {
     function syncRoute() {
-      const next = currentRole()
-      if (location.hash !== '#/' + next) {
-        history.replaceState(history.state, '', '#/' + next)
-      }
-      setRole(next)
+      const next = parseHash(location.hash)
+      if (location.hash !== next.canonical) history.replaceState(history.state, '', next.canonical)
+      setRoute(current => current.canonical === next.canonical ? current : next)
     }
-    syncRoute()
     window.addEventListener('hashchange', syncRoute)
+    syncRoute()
     return () => window.removeEventListener('hashchange', syncRoute)
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const changed = previous.current !== canonical
+    previous.current = canonical
     document.title = title + ' · AQG-DDP'
-  }, [title])
+    const heading = bagian ? document.getElementById('bagian-' + bagian) : main.current.querySelector('h1')
+    if (changed) heading?.focus({ preventScroll: true })
+    if (bagian) {
+      const smooth = changed && !matchMedia('(prefers-reduced-motion: reduce)').matches
+      heading?.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' })
+    } else if (changed) {
+      window.scrollTo(0, 0)
+    }
+  }, [canonical, bagian, title])
 
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark'
@@ -44,10 +52,13 @@ export default function App() {
 
   return (
     <>
-      <AppHeader role={role} theme={theme} onToggleTheme={toggleTheme} health={health.data} />
-      <main>
-        <h1>{title}</h1>
-        <Page health={health} modul={modul} theme={theme} onToggleTheme={toggleTheme} />
+      <AppHeader role={page} theme={theme} onToggleTheme={toggleTheme} health={health.data} />
+      <main ref={main} className={'page-' + page} key={page}>
+        {page === 'beranda' && <BerandaView />}
+        {page === 'panduan' && <PanduanView bagian={bagian} />}
+        {(page === 'dosen' || page === 'siswa') && <h1 tabIndex={-1}>{title}</h1>}
+        {page === 'dosen' && <DasborDosen health={health} theme={theme} onToggleTheme={toggleTheme} />}
+        {page === 'siswa' && <StudentView health={health} />}
       </main>
     </>
   )

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useResource } from '../hooks/useWorkspace'
+import { useModul, useResource } from '../hooks/useWorkspace'
 import { getItems } from '../api'
 import { ModuleReader, UploadForm } from '../components/dosen/ModuleWorkspace'
 import ResourceNotice from '../components/dosen/ResourceNotice'
@@ -9,7 +9,8 @@ import './dasbor.css'
 
 const loadBank = (signal) => getItems(undefined, signal)
 
-export default function DasborDosen({ modul, health, theme, onToggleTheme }) {
+export default function DasborDosen({ health, theme, onToggleTheme }) {
+  const modul = useModul()
   const bank = useResource(loadBank)
   const [tab, setTab] = useState('bank')
   const [source, setSource] = useState(null)
