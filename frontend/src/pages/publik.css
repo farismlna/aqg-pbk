@@ -115,7 +115,7 @@
   .contoh h2 { font-size: 18px; line-height: 27px; }
   .preview-header { flex-direction: column; align-items: start; }
   .guide-callout.panel { display: grid; gap: 14px; padding: 20px 16px; }
-  .guide-callout img { width: 100%; }
+  .guide-callout img { width: 100%; max-width: calc(100vw - 71px); aspect-ratio: 319 / 183; object-fit: contain; background: var(--surface-raised); }
   .guide-callout .btn { margin-left: 0; }
   .page-beranda footer { align-items: start; flex-direction: column; }
 }
@@ -177,6 +177,7 @@
 }
 
 @media (max-width: 375px) {
+  .guide-callout img { aspect-ratio: 289 / 167; }
   :root[data-theme='dark'] .page-beranda { --hero-backdrop: url('../assets/m5/hero-360-dark.svg'); }
   :root[data-theme='light'] .page-beranda { --hero-backdrop: url('../assets/m5/hero-360-light.svg'); }
 }
