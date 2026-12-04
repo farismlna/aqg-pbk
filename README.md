@@ -58,6 +58,8 @@ Pada latihan percabangan Python, hasil akhir saja belum menjelaskan cara mahasis
 
 Pada modul demo, preset Percabangan menyediakan satu soal pilihan ganda dan satu isian rumpang. Panel sumber menunjuk halaman dan potongan asal masing-masing soal. Mode replay memakai kandidat yang sudah disiapkan. Kualitas umpan balik dan manfaat pembelajaran masih memerlukan penilaian. [Bukti kurasi dan publikasi M2](docs/m2/README.md)
 
+Hasil build, matriks uji browser, rekap percobaan dan perbandingan React dengan Figma tersedia di [laporan M5d](docs/m5d/README.md).
+
 ### Serah terima M1
 
 Buka `http://localhost:5173/#/dosen` atau `http://localhost:5173/#/siswa`. Pada modul demo, kedua halaman menampilkan `modul_demo.pdf`, 2 halaman dan 5 potongan. Status serta versi API mengikuti server. Tombol **Mode terang** menyimpan tema di `localStorage` dengan kunci `aqg-tema`. Lakukan build produksi dengan `pnpm build` dari `frontend/`.
