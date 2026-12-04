@@ -105,7 +105,7 @@ export default function useKuis() {
     } catch (error) {
       if (!alive.current) return
       if (error.status === 404) {
-        setNotice(`Soal ${item.item_id} tidak lagi tersedia. Daftar soal terbit dimuat ulang dan kamu dipindahkan ke soal berikutnya.`)
+        setNotice(`Soal ${item.item_id} tidak lagi tersedia. Daftar soal terbit dimuat ulang dan Anda dipindahkan ke soal berikutnya.`)
         await load({ keepIndex: true })
         return
       }

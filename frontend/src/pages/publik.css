@@ -118,3 +118,55 @@
 @media (prefers-reduced-motion: reduce) {
   :is(.page-beranda, .page-panduan) *, :is(.page-beranda, .page-panduan) *::after { animation: none; transition: none; }
 }
+
+.compass-prep { --icon: url('../assets/m5/compass-prep.svg'); }
+.clipboard-dosen { --icon: url('../assets/m5/clipboard-dosen.svg'); }
+.book-mahasiswa { --icon: url('../assets/m5/book-mahasiswa.svg'); }
+.life-buoy-recovery { --icon: url('../assets/m5/life-buoy-recovery.svg'); }
+.shield-limit { --icon: url('../assets/m5/shield-limit.svg'); }
+.page-panduan { display: grid; gap: 28px; max-width: 1000px; padding-block: 40px 48px; }
+.page-panduan > header p { margin-top: 8px; }
+.demo-stages { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; gap: 10px; padding: 14px 16px; }
+.demo-stages > .arrow-flow { align-self: center; width: 16px; height: 16px; color: var(--text-secondary); }
+.demo-stage { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); background: var(--surface-raised); }
+.demo-stage .icon-box { width: 30px; height: 30px; }
+.page-panduan .icon-box .m5-icon { width: 18px; height: 18px; }
+.page-panduan small, .demo-params span { font: 12px/16px var(--mono-font); color: var(--text-secondary); }
+.demo-stage small { display: block; margin-top: 2px; }
+.guide-toc { padding: 20px 24px; }
+.guide-toc h2 { font: 600 16px/24px var(--body-font); margin-bottom: 12px; }
+.guide-toc > div, .demo-params { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-toc a { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-control); border-radius: var(--radius-control); background: var(--surface-raised); font-weight: 600; text-decoration: none; color: var(--text-primary); }
+.guide-toc a:is(:hover, [aria-current]) { border-color: var(--action-primary); }
+.guide-toc a[aria-current] { color: var(--status-approved-text); background: var(--status-approved-bg); }
+.guide-toc a[aria-current] small { color: inherit; }
+.guide-section { padding: 24px; display: grid; gap: 12px; }
+.section-heading, .section-heading h2 { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.section-heading { justify-content: space-between; }
+.section-heading .icon-box { width: 32px; height: 32px; }
+.section-heading small, .demo-params span { padding: 4px 10px; background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 999px; }
+.demo-params span { padding-block: 6px; border-radius: var(--radius-control); }
+.guide-section ul { margin: 0; padding-left: 1.15em; display: grid; gap: 12px; color: var(--text-secondary); }
+.guide-section .btn { justify-self: start; }
+.guide-section:last-child { border-color: var(--status-warning-accent); border-left-width: 4px; }
+.guide-section.current { outline: 2px solid var(--focus-ring); outline-offset: -1px; }
+.section-heading h2 { scroll-margin-top: 26px; }
+.section-heading h2:focus { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+@keyframes sorot-bagian { from { box-shadow: 0 0 0 6px var(--focus-ring); } }
+@keyframes buka-halaman { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .guide-section.current:focus-within { animation: sorot-bagian 1s ease-out; }
+  .page-panduan, .page-dosen, .page-siswa { animation: buka-halaman 140ms ease-out; }
+  .theme-switch img:first-child { transition: transform 160ms ease-out; }
+  .theme-switch[aria-checked='true'] img:first-child { transform: rotate(15deg); }
+}
+@media (max-width: 800px) {
+  .page-panduan { padding: 24px 16px 32px; gap: 20px; }
+  .demo-stages { grid-template-columns: minmax(0,1fr); }
+  .demo-stages > .arrow-flow { display: none; }
+  .guide-toc, .guide-section { padding: 16px; }
+  .guide-toc > div { display: grid; }
+  .guide-toc a { justify-content: space-between; }
+  .section-heading { flex-direction: column; align-items: start; }
+  .guide-section .btn { justify-self: stretch; }
+}

@@ -1,3 +1,4 @@
+import spotKosong from '../assets/m5/spot-kuis-kosong-s02.png'
 import useKuis from '../hooks/useKuis'
 import QuizProgress from '../components/siswa/QuizProgress'
 import QuestionCard from '../components/siswa/QuestionCard'
@@ -32,10 +33,14 @@ function LoadError({ error, onRetry }) {
 function Empty({ onRetry }) {
   return (
     <section className="quiz-card empty-state" aria-labelledby="empty-title">
+      <img className="empty-spot" src={spotKosong} alt="Ilustrasi modul Python terhubung ke kartu kuis yang menunggu soal diterbitkan dosen" />
       <p className="card-label">KUIS MAHASISWA · #/siswa</p>
       <h2 id="empty-title" className="summary-title">Belum ada soal terbit.</h2>
-      <p className="lead">Dosen belum menerbitkan butir soal untuk sesi latihan ini. Setelah soal diterbitkan pada Dasbor Dosen, klik Muat ulang untuk mulai berlatih.</p>
-      <button type="button" className="btn primary" onClick={onRetry}>Muat ulang</button>
+      <p className="lead">Setelah dosen menerbitkan soal di Dasbor Dosen, klik Muat ulang untuk mulai berlatih. Sedang menjalankan demo dari awal? Ikuti Panduan Demo.</p>
+      <div className="button-row">
+        <button type="button" className="btn primary" onClick={onRetry}>Muat ulang</button>
+        <a className="btn" href="#/panduan/dosen">Lihat Panduan Demo</a>
+      </div>
       <p className="micro-mono">Sesi anonim aktif · Tidak memerlukan nama atau NIM</p>
     </section>
   )

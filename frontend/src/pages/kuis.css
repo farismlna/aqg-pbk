@@ -272,8 +272,9 @@ main:has(> .student) > h1, .student .sr-only {
 .skeleton span:nth-child(4) { width: 49%; }
 
 /* Kosong */
-.empty-state { justify-items: center; text-align: center; gap: 16px; padding-block: 36px; }
-.empty-state .lead { max-width: 520px; }
+.empty-state { justify-items: center; text-align: center; gap: 16px; padding: 48px 40px; }
+.empty-state .button-row { justify-content: center; }
+.empty-spot { width: 200px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-panel); }
 
 /* Rekap */
 .summary-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -310,6 +311,8 @@ main:has(> .student) > h1, .student .sr-only {
 
 @media (max-width: 700px) {
   .student { gap: 18px; margin-top: 0; }
+  .empty-spot { width: 180px; }
+  .empty-state .button-row { width: 100%; flex-direction: column; }
   .quiz-card { padding: 16px; gap: 16px; }
   .feedback-panel { padding: 16px; }
   .stem { font-size: 18px; line-height: 27px; }
