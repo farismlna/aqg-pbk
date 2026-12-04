@@ -52,14 +52,6 @@ Versi produksi dibuka dari FastAPI di [Beranda](http://127.0.0.1:8000/). Untuk s
 
 Di `#/dosen`, dosen dapat mengganti modul, membuat kandidat dalam mode replay, memeriksa sumber dan miskonsepsi, mengedit butir, lalu menerbitkan soal ke kuis mahasiswa. Langkah demo dari bank kosong, hasil uji Chrome/Edge, tangkapan layar dan temuan PDF tersedia di [laporan M2](docs/m2/README.md).
 
-## Studi Kasus AQG-DDP
-
-Pada latihan percabangan Python, hasil akhir saja belum menjelaskan cara mahasiswa menelusuri program. Purwarupa ini menghubungkan kandidat soal dengan potongan modul yang bisa diperiksa dosen. Dosen meninjau sumber dan hasil validasi sebelum menerbitkan soal. Setelah mahasiswa menjawab, kuis menampilkan diagnosis, penjelasan, dan langkah berikutnya serta menyimpan percobaan dalam sesi anonim.
-
-Pada modul demo, preset Percabangan menyediakan satu soal pilihan ganda dan satu isian rumpang. Panel sumber menunjuk halaman dan potongan asal masing-masing soal. Mode replay memakai kandidat yang sudah disiapkan. Kualitas umpan balik dan manfaat pembelajaran masih memerlukan penilaian. [Bukti kurasi dan publikasi M2](docs/m2/README.md)
-
-Hasil build, matriks uji browser, rekap percobaan dan perbandingan React dengan Figma tersedia di [laporan M5d](docs/m5d/README.md).
-
 ### Serah terima M1
 
 Buka `http://localhost:5173/#/dosen` atau `http://localhost:5173/#/siswa`. Pada modul demo, kedua halaman menampilkan `modul_demo.pdf`, 2 halaman dan 5 potongan. Status serta versi API mengikuti server. Tombol **Mode terang** menyimpan tema di `localStorage` dengan kunci `aqg-tema`. Lakukan build produksi dengan `pnpm build` dari `frontend/`.
@@ -71,3 +63,11 @@ Buka `http://localhost:5173/#/dosen` atau `http://localhost:5173/#/siswa`. Pada 
 **Verifikasi M1.** Instalasi bersih dengan lockfile dan build produksi lulus. Pengujian Chrome dan Edge mencakup kedua peran, navigasi kembali/maju, tema setelah reload, kegagalan per panel dan tombol coba lagi pada ukuran 1440, 1024, 390 dan 360 px. Seluruh 16 operasi client diuji melalui proxy dengan FastAPI dan SQLite sementara. Tes backend menghasilkan 100 lulus.
 
 **Catatan PDF untuk M2.** Dalam uji lokal, fungsi pengambil PDF membaca 5.371 byte dari modul demo lewat Chromium headless dan Node. Chrome dan Edge terpasang pada mesin uji menerima HTTP 204 untuk PDF yang sama. Saat membuat pratinjau, tangani respons kosong dan uji aksi buka/unduh pada peramban presentasi.
+
+## Studi Kasus AQG-DDP
+
+Pada latihan percabangan Python, hasil akhir saja belum menjelaskan cara mahasiswa menelusuri program. Purwarupa ini menghubungkan kandidat soal dengan potongan modul yang bisa diperiksa dosen. Dosen meninjau sumber dan hasil validasi sebelum menerbitkan soal. Setelah mahasiswa menjawab, kuis menampilkan diagnosis, penjelasan, dan langkah berikutnya serta menyimpan percobaan dalam sesi anonim.
+
+Pada modul demo, preset Percabangan menyediakan satu soal pilihan ganda dan satu isian rumpang. Panel sumber menunjuk halaman dan potongan asal masing-masing soal. Mode replay memakai kandidat yang sudah disiapkan. Kualitas umpan balik dan manfaat pembelajaran masih memerlukan penilaian. [Bukti kurasi dan publikasi M2](docs/m2/README.md)
+
+Hasil build, matriks uji browser, rekap percobaan dan perbandingan React dengan Figma tersedia di [laporan M5d](docs/m5d/README.md).
