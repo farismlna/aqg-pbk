@@ -52,6 +52,12 @@ Versi produksi dibuka dari FastAPI di [Beranda](http://127.0.0.1:8000/). Untuk s
 
 Di `#/dosen`, dosen dapat mengganti modul, membuat kandidat dalam mode replay, memeriksa sumber dan miskonsepsi, mengedit butir, lalu menerbitkan soal ke kuis mahasiswa. Langkah demo dari bank kosong, hasil uji Chrome/Edge, tangkapan layar dan temuan PDF tersedia di [laporan M2](docs/m2/README.md).
 
+## Studi Kasus AQG-DDP
+
+Pada latihan percabangan Python, hasil akhir saja belum menjelaskan cara mahasiswa menelusuri program. Purwarupa ini menghubungkan kandidat soal dengan potongan modul yang bisa diperiksa dosen. Dosen meninjau sumber dan hasil validasi sebelum menerbitkan soal. Setelah mahasiswa menjawab, kuis menampilkan diagnosis, penjelasan, dan langkah berikutnya serta menyimpan percobaan dalam sesi anonim.
+
+Pada modul demo, preset Percabangan menyediakan satu soal pilihan ganda dan satu isian rumpang. Panel sumber menunjuk halaman dan potongan asal masing-masing soal. Mode replay memakai kandidat yang sudah disiapkan. Kualitas umpan balik dan manfaat pembelajaran masih memerlukan penilaian. [Bukti kurasi dan publikasi M2](docs/m2/README.md)
+
 ### Serah terima M1
 
 Buka `http://localhost:5173/#/dosen` atau `http://localhost:5173/#/siswa`. Pada modul demo, kedua halaman menampilkan `modul_demo.pdf`, 2 halaman dan 5 potongan. Status serta versi API mengikuti server. Tombol **Mode terang** menyimpan tema di `localStorage` dengan kunci `aqg-tema`. Lakukan build produksi dengan `pnpm build` dari `frontend/`.
