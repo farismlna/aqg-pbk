@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import spotKosong from '../assets/m5/spot-kuis-kosong-s02.png'
 import useKuis from '../hooks/useKuis'
 import QuizProgress from '../components/siswa/QuizProgress'
@@ -50,10 +50,13 @@ function Empty({ onRetry }) {
 export default function StudentView({ health }) {
   const kuis = useKuis()
   const { phase, item, answer } = kuis
-  const hasPresented = useRef(false)
+  // Kartu soal pertama setelah rute dibuka tidak merebut fokus dari judul
+  // halaman. Setelah kuis pernah tampil (mis. kembali dari rekap atau muat
+  // ulang), kartu yang dipasang ulang memfokuskan judul soalnya sendiri.
+  const [hasPresented, setHasPresented] = useState(false)
   useEffect(() => {
-    if (phase !== 'loading') hasPresented.current = true
-  }, [phase])
+    if (phase !== 'loading' && !hasPresented) setHasPresented(true)
+  }, [phase, hasPresented])
 
   return (
     <div className="student">
@@ -64,7 +67,7 @@ export default function StudentView({ health }) {
       {phase === 'question' && item && (
         <>
           <QuizProgress index={kuis.index} total={kuis.items.length} topic={item.topic} />
-          <QuestionCard focusOnMount={hasPresented.current} item={item} answer={answer} attempts={kuis.attempts[item.item_id] || 0} onSubmit={kuis.submit} />
+          <QuestionCard focusOnMount={hasPresented} item={item} answer={answer} attempts={kuis.attempts[item.item_id] || 0} onSubmit={kuis.submit} />
           {answer.result ? (
             <FeedbackPanel result={answer.result} isLast={kuis.index + 1 >= kuis.items.length}
               onRetry={kuis.retry} onNext={kuis.next} />

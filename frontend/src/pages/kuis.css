@@ -12,8 +12,11 @@
   --status-error-accent: #7d263b;
 }
 
-/* Judul halaman tetap ada untuk pembaca layar; desain siswa tidak menampilkannya. */
-main:has(> .student) > h1:not(:focus-visible), .student .sr-only {
+/* Judul halaman tetap ada untuk pembaca layar; desain siswa tidak menampilkannya.
+   Judul ini menerima fokus terprogram saat rute berganti (tabIndex -1, bukan
+   kontrol). Ia tetap tersembunyi saat fokus agar tidak muncul-hilang dan
+   menggeser layout; Tab berikutnya langsung menuju kontrol kuis pertama. */
+main:has(> .student) > h1, .student .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
