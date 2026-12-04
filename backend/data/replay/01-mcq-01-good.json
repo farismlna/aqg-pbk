@@ -16,9 +16,9 @@
       "text": "60",
       "misconception_type": "assignment_error",
       "feedback": {
-        "diagnosis": "Anda mungkin mengira ...",
-        "explanation": "Yang sebenarnya terjadi adalah ...",
-        "next_step": "Coba telusuri nilai variabel baris demi baris."
+        "diagnosis": "Anda mungkin mengira baris skor == skor + 5 mengubah skor menjadi 15, sehingga keluarannya 15 * 4 = 60.",
+        "explanation": "Tanda == hanya membandingkan dua nilai. Baris itu menghasilkan False dan tidak menyimpan apa pun, jadi skor tetap 10. Untuk mengubah nilai, Python memakai satu tanda =, misalnya skor = skor + 5.",
+        "next_step": "Bedakan = (penugasan) dan == (perbandingan) pada setiap baris, lalu hitung ulang nilai skor dan pengali sebelum baris print."
       }
     },
     {
@@ -26,9 +26,9 @@
       "text": "20",
       "misconception_type": "logic_error",
       "feedback": {
-        "diagnosis": "Anda mungkin mengira ...",
-        "explanation": "Yang sebenarnya terjadi adalah ...",
-        "next_step": "Coba telusuri nilai variabel baris demi baris."
+        "diagnosis": "Anda mungkin mengira blok if tidak dijalankan, sehingga pengali tetap 2 dan keluarannya 10 * 2 = 20.",
+        "explanation": "Kondisi skor > 5 diperiksa dengan nilai skor saat itu, yaitu 10. Karena 10 > 5 bernilai True, baris di dalam blok if dijalankan dan pengali berubah sebelum print dipanggil.",
+        "next_step": "Ganti variabel pada kondisi if dengan nilainya, tentukan True atau False, lalu telusuri baris di dalam blok bila hasilnya True."
       }
     },
     {
@@ -37,9 +37,9 @@
       "misconception_type": "other",
       "misconception_note": "partial_branch_update: skor dihitung berubah, pengali = pengali * 2 di dalam blok if dilewati.",
       "feedback": {
-        "diagnosis": "Anda mungkin mengira ...",
-        "explanation": "Yang sebenarnya terjadi adalah ...",
-        "next_step": "Coba telusuri nilai variabel baris demi baris."
+        "diagnosis": "Anda mungkin menganggap skor bertambah menjadi 15, tetapi melewatkan perubahan pengali di dalam blok if, sehingga keluarannya 15 * 2 = 30.",
+        "explanation": "Kedua baris di dalam blok if dijalankan berurutan. pengali = pengali * 2 benar-benar mengubah pengali, sedangkan skor == skor + 5 hanya perbandingan dan tidak mengubah skor.",
+        "next_step": "Buat tabel kecil berisi nilai skor dan pengali, lalu perbarui tabel itu setiap kali satu baris selesai dijalankan."
       }
     }
   ],
