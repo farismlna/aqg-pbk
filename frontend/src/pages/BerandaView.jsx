@@ -88,7 +88,7 @@ export default function BerandaView() {
         </aside>
         <Notice tone="info" title="Catatan mode replay">Kandidat soal pada purwarupa ini dibaca dari data replay yang sudah disiapkan, bukan dari LLM live.</Notice>
         <footer><p>AQG-DDP · Purwarupa Pengajaran Berbantuan Komputer (DDP · Kelompok 13)</p>
-          <div><a href="https://github.com/farismlna/aqg-pbk">Repositori farismlna/aqg-pbk</a><a href="#/panduan">Panduan Demo</a></div>
+          <div><a href="https://github.com/farismlna/aqg-pbk">Repositori farismlna/aqg-pbk</a><a href="https://github.com/farismlna/aqg-pbk#studi-kasus-aqg-ddp">Studi Kasus</a><a href="#/panduan">Panduan Demo</a></div>
         </footer>
       </div>
     </>
